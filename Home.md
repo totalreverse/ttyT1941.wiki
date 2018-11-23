@@ -1,4 +1,15 @@
-Welcome to the ttyT1941 wiki!
+Table of Contents
+=================
+
+   * [Hardware Overview](#hardware-overview)
+      * [Tacx products](#tacx-products)
+   * [TACX Protocols](#tacx-protocols)
+   * [Older Tacx trainers with wireless ANT ](#older-tacx-trainers-with-wireless-ant)
+      * [Device parameters](#device-parameters)
+      * [Commands and Answers](#commands-and-answers)
+      * [Regualar Pages from the device](#regualar-pages-from-the-device)
+         * [Cursor Control Page](#cursor-control-page)
+   * [Modern Tacx trainers with wireless ANT FE-C](#modern-tacx-trainers-with-wireless-ant-fe-c)
 
 # Hardware Overview
 
@@ -176,7 +187,7 @@ All devices are using the default network key. The default key is set after rese
 
 Brakes and other devices are using several different channels, periods and device types. 
 
-Tacx Device Name    | ANT Device-Type | Channel frequency | Channel period| =Hz  | Notes
+Tacx Device Name    | ANT Device-Type (*1)| Channel frequency | Channel period| =Hz  | Notes
 --------------------|-----------------|-------------------|---------------|----|--
 (i)Vortex Brake     | 0x3d  | 66 = 0x42 | 0x2000 = 8192 | 4 Hz | GoldenCheetah has demystified the protocol. Check i.e. [ANT.h](https://github.com/GoldenCheetah/GoldenCheetah/blob/master/src/ANT/ANT.h) and [ANTMessage.cpp](https://github.com/GoldenCheetah/GoldenCheetah/blob/master/src/ANT/ANTMessage.cpp)
 Vortex Display      | 0x3e  | 78 = 0x4e | 0x0f00 = 3840 | ~8.53 Hz | T2172 light-blue, T2162 yellow-green
@@ -188,7 +199,7 @@ Cursor Control      | 0x55  | 60 = 0x3c | 0x1000 = 4096 | 8 Hz| The small blue r
 Flux Brake          | 0x56  | 66 = 0x42 | 0x2000 = 8291 | 4 Hz | TTS4 knows this device, but maybe it was never released (with legacy ANT protocol) Keepalive / Control messages from host to brake: host sends: 4E #ch# 10 00 00 aa 7e 00 00 00
 Flow Brake          | 0x5f  | 66 = 0x42 | 0x2000 = 8291 | 4 Hz | Same as Flux Brake: see above 
 
-Note: With ANT+ *Pairing Bit* adds 0x80 to the ANT Device-Type
+Note *1: With ANT+ *Pairing Bit* add 0x80 to the ANT Device-Type
 
 ## Commands and Answers
 
