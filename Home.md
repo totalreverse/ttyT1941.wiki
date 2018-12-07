@@ -76,85 +76,140 @@ First some notes about 32 and 64 bit compatibility of some of the PC products: T
 
 Tacx Part No. | Cat | Type | Year | Description | Additional Information
 --------------|-----|------|------|-------------|-----------
-T1601  | Brake  | EC, 50    | 199x | Cycleforce Excel/Basic brake | similar, but not identical to Flow brake i.e. New T1904 and T1932 can not drive the old T1601
+T1601  | Brake  | EC, 50    | 199x | Cycleforce ***Excel***/***Basic*** brake | similar, but not identical to Flow brake i.e. New T1904 and T1932 can not drive the old T1601
 T1620  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Excel*** : Bundle with T1601 brake and T1642 head unit 
 T1640  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Grand Excel***: Bundle with T1601 brake and T1642 head unit | also contains a so called 'grand excel USB interface' ?
 T1642  | Unit   | HU, EC, 50 | 1995 ? | Cycleforce ***Excel*** stand-alone head unit (has parallel port to connect PC or Printer)
 T1652  | Unit   | HU, EC, 50  | 1995 ? | Cycleforce ***Basic*** stand-alone head unit 
 T1670  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Basic*** with T1601 brake and T1652 stand-alone head unit
 T1680  | Bundle | EC, 50 |    |   ***Flow*** with magnetic T1901 brake, T1682 head unit and T1690 skyliner
-T1682  | Unit   | HU, EC, 50/60 |    | orange Flow stand-alone head unit
-T1684  | Bundle | EC, 60 |    | Flow T1911 brake (US) with T1682 head unit and T1690 skyliner
+T1682  | Unit   | HU, EC, 50/60 |    | orange ***Flow*** stand-alone head unit
+T1684  | Bundle | EC, 60 |    | ***Flow*** T1911 brake (US) with T1682 head unit and T1690 skyliner
 T1690  | Acc    |        |    | front wheel skyliner
+
+<br/>
 
 Tacx Part No. | Cat | Type | Year | Description | Additional Information
 --------------|-----|------|------|-------------|-----------
 T1900  | Bundle | EC, 50 |    |  ***i-Magic*** with T1901, solid green head unit and TTS3 software
-T1901  | Brake  | EC, 50 |    | Flow, i-Magic brake 
+T1901  | Brake  | EC, 50 |    | ***Flow***, ***i-Magic*** brake 
 T1902  | Unit   | EC/(MB), 50/60 | ?  | *solid green* head unit | Needs firmware after every power up. Compatible to brakes T1601, T1901, T1911 (and even to T1941, T1946 motor brake with special firmware)
 T1904  | Unit   | EC/MB, 50/60 | ?  | *green ring* head unit. | built-in firmware. Can drive brakes T1901, T1911, T1941, T1946. ***NOT*** compatible with T1601
 T1905  | Acc    |  |  | steering frame for T1901, T1904, T1935, T1942
-T1911  | Brake  | EC, 60 |  | Flow, i-Magic brake  (US version)
+T1911  | Brake  | EC, 60 |  | ***Flow***, ***i-Magic*** brake  (US version)
 T1912  | Brake  | EC, 60 |  | ***i-Magic*** with T1911, solid green head unit and TTS3 software (US)
-T1915  | Upgrade Kit | EC/(MB), 50/60 | | i-Magic upgrade Kit: T1902 head unit and software
-T1925  | Upgrade Kit | EC/(MB), 50/60 | | Fortius upgrade kit: T1932 *Blue Ring* head unit with software (TTS4 Basic?)
-T1930  | |  | |
-T1932  | Unit | EC/(MB), 50/60 | 
-T1935  | |  | |
-T1940     | |  | |
-T1941   | |  | |
-T1941.50  | |  | |
-T1942   | |  | |
-T1945 | |  | |
-T1946 | |  | |
-T1949.50  | |  | |
+T1915  | Upgrade Kit | EC/(MB), 50/60 | | ***i-Magic*** upgrade Kit: T1902 head unit and software
+T1925  | Upgrade Kit | EC/(MB), 50/60 | | ***Fortius*** upgrade kit: T1932 *Blue Ring* head unit with software (TTS4 Basic?)
+T1930  | Bundle |  | | ***Fortius*** Multiplayer  T1941 (220V/50Hz), T1905 Steering Frame, Software, T1932
+T1932  | Unit | EC/(MB), 50/60 | | *blue ring* head unit
+T1935  | Bundle |  | | ***Fortius*** Multiplayer, T1946 (110V/60Hz) T1905 Steering Frame, Software, T1932
+T1940 | Bundle |  | | ***Fortius*** Bundle 220V/50Hz T1941, T1932 (WITHOUT steering frame, and without 1 year multiplayer license)
+T1941 | Brake |  | | ***Fortius*** Motorbrake   220V/50Hz
+T1941.50 | Acc |  | | ***Fortius*** power unit   220V/60Hz 
+T1942 | Unit |  | | ***Fortius*** *solid blue* head unit
+T1945 | Bundle |  | | ***Fortius*** Bundle 110V/60Hz T1946, T1932 (WITHOUT steering frame, and without 1 year multiplayer license)
+T1946 | Brake |  | | ***Fortius*** Motorbrake   110V/60Hz
+T1949.50  | Acc |  | | ***Fortius*** power unit   110V/60Hz 
 
+<br/>
+
+Tacx Part No. | Cat | Type | Year | Description | Additional Information
+--------------|-----|------|------|-------------|-----------
+T1960 | Bundle | EC | 2008 | ***Vortex***, 50 Hz Magnetic Brake with 8 neodyn and (legacy) Antplus Head Unit | [Tacx PDF](http://tacx.com/support/manuals/trainers/TacxVortexT1960_B.pdf])
+T1970 | Bundle | MB |  ? | ***Cosmos*** T1941 Motorbrake with Standalone head unit
+T1980 | Bundle | MB | 2008 | ***Bushido*** Brake with stand alone head unit| No power required, ANT+ [TACX PDF 1](https://tacx.com/wp-content/themes/tacx/spareparts/T1980_Bushido_Tech_Info_1207.pdf) [TACX PDF 2](http://tacx.com/support/manuals/oldtrainers/T1980.25_Tacx%20Bushido_Assembly.pdf)
+
+<br/>
+
+Tacx Part No. | Cat | Type | Year | Description | Additional Information
+--------------|-----|------|------|-------------|-----------
+T2000 | Bundle | MB | 2012 | ***i-Genius*** Multiplayer | brake with T2022, T2028, TTS4 software, T2420 steering (blacktrack) and multiplayer license 
+T2010 | Bundle | MB| | ***i-Genius*** Multiplayer smart | probably later rebranded to Genius Smart (T2080), 
+T2020 | Bundle | MB| | ***i-Genius***  |  brake with T2022, T2028, TTS4 software
+T2022	| Acc | MB| | ANT+ Controller | Bushido, Genius/Ironman interface 'blue ufo' handle bar controller talking legacy ANT+ protocol
+T2028	| Acc | MB| | ANT+ Antenna | USB ANT+ receiver with antenna and a long USB cable 
+T2050 | Bundle | MB| | ***Ironman*** | Rebranded T2020 i-Genius ?
+T2060 | Bundle | MB| | ***Ironman*** smart | Rebranded T2080FC plus World Championship Kona DVD
+T2080 | Bundle | MB| 2015 | ***Genius*** Smart | ANT+ FE-C and Bluetooth, controlled via App
+T2080FC | Bundle | MB | | ***Genius*** Smart Full Connect | ANT+ FE-C and Bluetooth plus T2022, T2028, TTS4 software
+
+Power and slope Limits for Genius trainers are 2000W and 20% 
+
+<br/>
+
+Tacx Part No. | Cat | Type | Year | Description | Additional Information
+--------------|-----|------|------|-------------|-----------
+T2162 | | | | (green) i-vortex head unti?	 | green sides, ANT+ wireless
+T2170 | | | | ***i-Vortex*** | 
+T2171	| | | | | i-Vortex resitance unit 110/230 Volt
+T2172	| | | | ***i-Vortex*** head unit | gray with blue sides, ANT+ wireless
+T2179	| | | | | Skyliner, vortex, i-vortex, Flow ...
+T2180 | | | | ***Vortex*** Smart | 
+T2181	| | | | | Vortex Smart resistance unit
+T2180FC | | | | ***Vortex*** Smart Full connect |
+
+<br/>
+
+Tacx Part No. | Cat | Type | Year | Description | Additional Information
+--------------|-----|------|------|-------------|-----------
+T2200  | EC, 50Hz | | 2011  | ***Flow***  | 
+T2210  | EC, 60Hz | | | ***Flow*** (60 Hz US) | 
+T2220  | EC, 50Hz| | 2011  | ***Flow*** Multiplayer | 
+T2230  | EC, 60Hz  | | 2011  | ***Flow*** Multiplayer (60 Hz US)  | 
+T2240  | EC | | 2017? | ***Flow*** Smart |  ANT+ FE-C and Bluetooth, controlled via App
+T2240FC| EC | | 2017? | ***Flow*** Smart Full connect | ANT+ FE-C and Bluetooth plus T2022, T2028, TTS4 software
+T2250  | EC, 50Hz | | 2012  | ***i-Flow*** | 
+T2250  | EC, 60Hz  | | 2012  | ***i-Flow*** (60 Hz US)  | 
 
 
 # TACX Protocols
 
-* 'legacy' T1902 Protocol 8Bytes / 21 Bytes  
+## The T1902 'legacy' protocol: 6 Bytes OUT, 21 Bytes IN
 
-Outbound: The device can send up to 6 bytes. Less bytes are allowed. 
+### Outbound: 
 
-Bytes No. | Description  | Notes
-----------|--------------|----------
-0 | desired 'force' value. | Range is 0x00...0xFF</br>0x80 is 'neutral' (electrical magnetic field switched off).</br>Values less than 0x80 reduce brake force (electrical magnetic field reduces the static magnetic fields) and values greater than 0x80 increase the brake force (electrical magnetic field increase the static magnetic fields).
-1 | start/stop control | Only Bits 0-2 are used: </br></br>* 0x01 PAUSE/START manual control of stop watch</br>* 0x02 AUTOPAUSE - if wheel is less than '20' </br>* 0x04 AUTOSTART if wheel is greater or equal 20</br></br>To force a start without wheeling you need to start the stopwatch (Bit0=1) and disable auto-stopping (Bit1=0). Bit2 does not matter.</br></br>Auto-Start/Stop is achieved with 0x06
-2 | Set stop watch high byte | 
-3 | Set stop watch mid byte  |
-4 | Set stop watch low byte  |
-5 | Set stop watch hundreds  |
-
-Inbound
+The device can send up to 6 bytes. Less bytes are allowed. 
 
 Bytes No. | Description  | Notes
 ----------|--------------|----------
-0 | |
-1 | |
-2 | |
-3 | |
-4 | |
-5 | |
-6 | |
-7 | |
-8 | |
-9 | |
-10 | |
-11 | |
-12 | |
-13 | |
-14 | |
-15 | |
-16 | |
-17 | |
-18 | |
-19 | |
-20 | |
+0 | desired 'force' value. | Range is 0x00...0xFF<br/>0x80 is 'neutral' (electrical magnetic field switched off).<br/>Values less than 0x80 reduce brake force (electrical magnetic field reduces the static magnetic fields) and values greater than 0x80 increase the brake force (electrical magnetic field increase the static magnetic fields).
+1 | start/stop control | Only Bits 0-2 are used: <br/><br/>* 0x01 PAUSE/START manual control of stop watch<br/>* 0x02 AUTOPAUSE - if wheel is less than '20' <br/>* 0x04 AUTOSTART if wheel is greater or equal 20<br/><br/>To force a start without wheeling you need to start the stopwatch (Bit0=1) and disable auto-stopping (Bit1=0). Bit2 does not matter.<br/><br/>Auto-Start/Stop is achieved with 0x06
+2 | Set stop watch high byte | optional
+3 | Set stop watch mid byte  | optional
+4 | Set stop watch low byte  | optional
+5 | Set stop watch hundreds  | optional, different for older firmwares
 
-* Newer USB 12/48/64 Bytes protocol
+### Inbound
 
-Firmware renum1942 ... 
+Bytes No. | Description  | Notes
+----------|--------------|----------
+0 | Status and Cursors | Bit0: 0x01=HeartBeat<br/>Bit1: 0x02=Power-Detect<br/>Bit2+3: Powerline frequency<br/>* 0x0C: 50Hz<br/>* 0x08: 60Hz<br/>* 0x04: unused<br/>* 0x00: <50Hz<br/>Bit4: 0x10=Enter  Button<br/>Bit5: 0x20=Down Button<br/>Bit6: 0x40=Cancel Button<br/>Bit7: 0x80=Up Button<br/>  
+1 | WheelSpeed High| turns of the wheel in the last second?
+2 | WheelSpeed Low |
+3 | Cadence | RPM (revelation per minute)
+4 | Heartrate | BPM (beats per minute)
+5 | Stopwatch Seconds High |
+6 | Stopwatch Seconds Mid |
+7 | Stopwatch Seconds Low |
+8 | Stopwatch Hundreds |
+9 | Resistence value of brake |
+10 | PedalSensor | Bit 5: 0x00 or 0x10
+11 | Axis 1 | floating between 0xBf-0xC3
+12 | Axis 2 | 0x00-0xff Steering if plugged<br/>https://en.wikipedia.org/wiki/Game_port
+13 | Axis 3 | Unused? always 0x00 
+14 | Axis 4 | Unused? always 0x00 
+15 | Counter | running 0-255 every 70-80 ms, (old firmware fa, 1a)
+16 | Wheel Count | Number of Counts of (metal) wheel since last call (~70-80ms)?
+17 | Year | YY: individual Year of production of YOUR unit (20YY)
+18 | Serial High| YOUR individual Device-ID (high) 
+19 | Serial Low | YOUR individual Device-ID (low)
+20 | Firmware-Version |  0x1c new, 0x1a old
+
+Bytes 17-19: matchs YOUR sticker on head unit backside
+
+## Newer USB 12/48 Bytes protocol
+
+Protocol with Firmware Renum.... for T1942
 
 Outbound Version Message 
 
@@ -177,7 +232,11 @@ Inbound Control Message
 Bytes No. | Description  | Notes
 ----------|--------------|----------
 
-</br></br>
+## Newer USB 12/64 Bytes protocol
+
+The T1904 and T1935
+
+<br/><br/>
 
 # Older Tacx trainers with wireless ANT+ 
 
@@ -225,7 +284,7 @@ Status    | Value | Notes
  Charging |   6   | Not used?
  unknown  |   7   |
 
-</br></br>
+<br/><br/>
 
 ## Regualar Pages from the device
 
@@ -246,7 +305,7 @@ Byte 2 contains a 4 bit (OR-ed) value with
  2       | x = 4 | Down 
  3       | x = 8 | Left
 
-</br></br>
+<br/><br/>
 
 
 # Modern Tacx trainers with wireless ANT FE-C
