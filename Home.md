@@ -4,7 +4,7 @@ Table of Contents
    * [Table of Contents](#table-of-contents)
    * [Hardware Overview](#hardware-overview)
       * [Tacx products](#tacx-products)
-   * [A closer look at the T1902 and T1942 head units](#a-closer-view-on-t1902-and-t1942-head-units)
+   * [A closer look at the T1902 and T1942 head units](#a-closer-look-at-the-t1902-and-t1942-head-units)
       * [Controlling the resistance](#controlling-the-resistance)
    * [Serial Communication between head unit and Fortius brakes](#serial-communication-between-head-unit-and-fortius-brakes)
       * [Data frame](#data-frame)
@@ -185,9 +185,9 @@ Power and incline Limits for Flow trainers are 800W (60 kph) and 6%
 
 The CPU in the "solid" head units are a ezusb an2131s from Cypress that is fairly flexible (see [AN2131](http://www.cypress.com/file/101046/download)).
 
+## Firmware loading
 
-They do not have
-a non volatile memory beside the eeprom, which contains the initial USB descriptor and the individual device ID. The firmware has to be loaded after every power up (under linux i.e. with the fxload tool).
+The head units do not have a non volatile memory except the eeprom, which contains the initial USB descriptor and the individual device ID. So, the firmware has to be loaded after every power up (under linux i.e. with the fxload tool).
 
 Tacx always says, that the solid-green will work only on 32bit systems. To clarify this: 
 
@@ -196,9 +196,13 @@ Tacx always says, that the solid-green will work only on 32bit systems. To clari
 You can easily load the firmware with the "fxload" tools under every operating system.
 There is a little python script, that can do the thing without any native binaries.
 
+You can find the original firmwares on most of the Tacx DVD inside the driver directory. The T1942 firmware file is named *FortiusSWPID1942Renum.hex*. The original T1902 firmware is part of a the I-magic.sys file. You can cut it out of the File with a little helper tool (LINK). 
+
+## Steering unit
+
 Steering: The game-port protocol. See wikipedia THere is a NE585 (4x NE555) timer inside.
 
-### Controlling the resistance
+## Controlling the resistance
 
 The eddy-current (magnetic) brakes have 6 permanent magnets (newer brakes have 8 magnets) and the same numer of (head unit controlled) electro-magnets. With the electro-magnets switched off, the only magnetic force comes from the permanent magnets. 
 
@@ -208,6 +212,8 @@ The head unit switchs the electro magnets on and off, synchronized to the powerl
 
 It's is a little like a RPC (reverse phase control) device synced with your powerline frequency.
 NOTE: Literature recommends "phase angle control" for inductive loads, but as far as I understood the brake control, TACX uses RPC. TODO: Have to verify this!
+
+## Inside the T1902 and T1942 
 
 <pre>
 
@@ -340,6 +346,22 @@ Note: the used timer on the EZ-USB can only generate a 18750 baud signal.
 ;     Calibrate-Mode:
 ;          set to zero (but probably value does not matter?)
 ;
+; ================================================================
+;
+; Default calibration is 0x0410 = 1040 = 80*13 (or 8*130)
+;
+; The Tacx TTS4 software does the calibration at 20 kph (selectedLoad = 0x16a3).
+; If the 'gauge' is perfect in the "green" middle of the calibration bar, then TTS4 sets the
+; calibration value to 0x0492 (90*13)
+;
+; The calibration value is exactly the negated value you can read as "currentLoad", when 
+; running the calibration at 20 kph.
+; You start the calibration with 20 kph and the avg. load is for example about 0xfb70 
+; => 0x10000-0xFB70 = 0x490 
+; => rounded to multiples of 13 this is 0x492
+;
+; ================================================================
+;
 ;    PEDALSENSOR_ECHO:
 ;        necessary? -> set Bit 0 (=0x1) to echo the pedal-sensor event from bit 0 of byte 42 of brake answer frame
 ;
@@ -365,7 +387,7 @@ Note: the used timer on the EZ-USB can only generate a 18750 baud signal.
 ;     T1941[24+6+2] : ff 02 14 00 ce ff [48 4d]    -> little endian is 02FF, 0014, FFCE [cksm]
 ;     T1904[24+49]  : normal answer
 ;     T1932[24+40]:   TODO
-
+;
 </pre>
 
 ## Marshalling and Checksum 
@@ -517,9 +539,34 @@ Outbound Version Message
 
 Bytes &#8470; | Description  | Notes
 ----------|--------------|----------
-TODO
+<pre>
+  02 00 00 00
+</pre>
 
 Inbound Version Message  
+
+<pre>
+struct frameHeadUnit {
+    uint16_t    deviceSerial;       //  0...1   hex-serial of YOUR head-unit (see sticker on backside)
+    uint16_t    fixed1;             //  2...3   0x0000 (T1904 has 0x0005)
+    uint16_t    fixed2;             //  4...5   0x0108 (little endian) - other firmwares sometimes 0x0104, (T1904: 0x0001)
+    uint16_t    fixed3;             //  6...7   0x0000
+    uint8_t     year_production;    //  8       production year of YOUR head unit  (see sticker on backside: first value - maybe after product#)
+    uint8_t     unused1;            //  9       random artefact from uncleared IN2BUF?
+    uint8_t     unused2;            // 10       random artefact from uncleared IN2BUF?
+    uint16_t    heartRate;          // 11..12   in BPM - T1942: MSB always zero
+    uint8_t     buttons;            // 13
+    //uint8_t     rxErrorCode;      // 14       0xfb= RX-Checksum Error, 0xfe=RX-bufferoverrun [in Frame from Motorbrake]
+    uint8_t     unused3:1;          // 14.0     zero
+    uint8_t     heartDetect:1;      // 14.1     bit is 'in sync' with RED LED
+    uint8_t     unused4:6;          // 14.2..14.6 zero
+    uint8_t     rxErrorCount;       // 15       counts motorbrake serial-communication receive-errors
+    uint16_t    axis0;              // 16..17   typcially 'floating' - we set it to 0x07d0
+    uint16_t    axis1;              // 18..19   steering (uncalibrated) ... typically between 0x0300 and 0x0580 (T1904), 0x0220-0x0540 (T1942)
+    uint16_t    axis2;              // 20..21   unused: often 0x07d0 (timeout of gameport 'A/D-conversion')
+    uint16_t    axis3;              // 22..23   unused: often 0x07d0 (timeout of gameport 'A/D-conversion')
+};
+</pre>
 
 Bytes &#8470; | Description  | Notes
 ----------|--------------|----------
@@ -529,13 +576,124 @@ Outbound Control Message
 
 Bytes &#8470; | Description  | Notes
 ----------|--------------|----------
-TODO
+<pre>
+  01 08 01 00  ................
 
+struct frameCommandFortius {
+    struct frameHeader header;
+
+    uint16_t force;      // 0..1 : load,force,resistance, slope -- 50-1000w on a Fortius
+    uint8_t  pedalecho;  // 2
+    uint8_t  zero0;      // 3
+    uint8_t  mode;       // 4 IDLE/NONE=0, ERGO/SLOPE=2, CALIBRATE/SPEED=3
+    uint8_t  weight;     // 5 for ERGO: weight=0x0a; for SLOPE: weight=rider+bike weight in kg, IDLE/NONE: set weight=0x52
+    uint16_t calibrate;  // 6..7 (in mode "0" and "2" it is: val = (calibrate + 8) * 130 with calibrate [-8..8] - set to "0" while calibrating (mode 3)
+};
+</pre>
 Inbound Control Message  
 
 Bytes &#8470; | Description  | Notes
 ----------|--------------|----------
-TODO
+
+<pre>
+struct frameHeader {
+    uint8_t command;
+    uint8_t size;       // main message size ...
+    uint8_t datapage;   // ?
+    uint8_t zero;       // never seen anything else than 0x00 - maybe high byte of little endian 16 bit?
+};
+
+struct frameBrakeLong {
+    struct frameHeader header;      // 24..27
+    uint32_t    distance;           // 28..31  total distance
+    uint16_t    speed;              // 32..33  wheel speed in kmh ~= speed / 290
+    uint16_t    unknown34_35;       // 34..35  increases if you accelerate, bit 0..2 always zero
+    uint16_t    unknown36_37;       // 36..37  Changes similar to 38..39 on T1904 - probably avg. power
+
+    // ERGO:  LOAD = 128 * Watts / 10         => Watts  = 10 * LOAD / 128
+    // SLOPE: LOAD = 128 * 10 * slope% + 512  => Slope% = (LOAD - 512) / 128 / 10
+    uint16_t    currentLoad;        // 38..39
+    uint16_t    targetLoad;         // 40..41
+    uint8_t     events;             // 42  - 0x01 pedal-sensor event, 0x04 brake-stops event
+    uint8_t     unknown43;          // 43
+    uint8_t     cadence;            // 44 in RPM
+    uint8_t     unknown45;          // 45 (value > 0x00 when accelerating )
+    uint8_t     modeEcho;           // 46 motor brake bounces/echos the mode-byte from command-frame
+    uint8_t     checksumLSB;        // 47 fragemented checksum
+    // Standard 48 byte frame ends here - we added checksumMSB
+    uint8_t     checksumMSB;        // 48 fragemented checksum
+    // padding to 64 byte frame
+    uint8_t     pad[15];
+};
+
+struct frameBrakeShort {
+    struct frameHeader header;
+    uint32_t    firmwareVersion;     // 0.x.y.c
+    uint32_t    serialNumber;        // tt-YY-#####  (tt=41 (T1941), YY=year, ##### brake individual serial)
+    uint16_t    version2;            // Date of firmware DD.MM or MM.DD?? (together with YY in the serial?)
+    uint16_t    unused;              // ??
+    uint8_t     checksumLSB;
+    uint8_t     checksumMSB;
+};
+
+struct frameBrakeError {
+    struct frameHeader header;
+    uint16_t    errorcode;  // always 0xffce ?
+    uint8_t     checksumLSB;
+    uint8_t     checksumMSB;
+};
+
+
+struct frame {
+    struct frameHeadUnit   unit;   // size 24 (bytes 0..23)
+    union {
+        uint8_t buf[25+15];        // bytes 24..48 + padding is 49..63
+        struct frameBrakeLong  l;  // size 25
+        struct frameBrakeShort s;
+        struct frameBrakeError e;
+    } brake;
+};
+
+
+
+
+// Legacy:
+struct frameCommandImagic {
+    // brake load/resistance
+    uint8_t  load;
+
+    //  Stopwatch Control (0x01/0x04/0x05 pause, 0x00/other values: start)
+    //    3 bits (0-2) are relevant
+    //           0x01 STOP/START  'isRunning'
+    //           0x02 AUTOSTOP  if 'Wheel' < 20
+    //           0x04 AUTOSTART if 'Wheel' >= 20
+    //  To force a start without wheeling you need to a) start the Stopwatch (Bit0=1) and
+    //  and b) disable autostopping (Bit1=0). Bit2 does not matter in this case
+    //
+    //  Auto-Start/Stop is achieved with 0x06
+    //  0x01/0x04/0x05 pause, 0x00/other values: start/continue
+    uint8_t  autostartstop;
+
+    // optional: stopwatch (re)set values (different on older firmwares?)
+    uint8_t  stopwatchSecHigh;
+    uint8_t  stopwatchSecMid;
+    uint8_t  stopwatchSecLow;
+    uint8_t  stopwatchHundreds;
+};
+
+// internal EZ USB eeprom
+struct eeprom {
+    uint8_t  loadType;   // 0xB0 -> reduced USB descriptor, 0xB2 => load firmware from eeprom
+    uint16_t vendorID;
+    uint16_t productID;
+    uint16_t deviceID;
+    uint8_t  unused[6];
+    uint8_t  year_production;
+    uint16_t deviceSerial;
+};
+
+</pre>
+
 ## Newer USB 12/64 Bytes protocol
 
 The T1904 and T1935 can handle both brake types: magnetic brakes and the motor brakes (but for some reason not the old T1601 magentic brake). Because there is no serial communication between the head unit and the magnetic brakes, the head unit emulates the (serial) data frames when it is connected to a magnetic brake. 
