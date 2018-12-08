@@ -1,15 +1,26 @@
 Table of Contents
 =================
 
+   * [Table of Contents](#table-of-contents)
    * [Hardware Overview](#hardware-overview)
       * [Tacx products](#tacx-products)
-   * [TACX Protocols](#tacx-protocols)
-   * [Older Tacx trainers with wireless ANT ](#older-tacx-trainers-with-wireless-ant)
+   * [A closer look at the T1902 and T1942 head units](#a-closer-view-on-t1902-and-t1942-head-units)
+      * [Controlling the resistance](#controlling-the-resistance)
+   * [Serial Communication between head unit and Fortius brakes](#serial-communication-between-head-unit-and-fortius-brakes)
+      * [Data frame](#data-frame)
+      * [Marshalling and Checksum](#marshalling-and-checksum)
+   * [Communication Protocolls of cable based trainers](#communication-protocolls-of-cable-based-trainers)
+      * [T1902 USB 'legacy' protocol: 6 Bytes OUT, 21 Bytes IN](#t1902-usb-legacy-protocol-6-bytes-out-21-bytes-in)
+         * [Outbound:](#outbound)
+         * [Inbound](#inbound)
+      * [Newer USB 12/48 Bytes protocol](#newer-usb-1248-bytes-protocol)
+      * [Newer USB 12/64 Bytes protocol](#newer-usb-1264-bytes-protocol)
+   * [Protocoll of older wireless ANT  Tacx trainers](#protocoll-of-older-wireless-ant-tacx-trainers)
       * [Device parameters](#device-parameters)
       * [Commands and Answers](#commands-and-answers)
       * [Regualar Pages from the device](#regualar-pages-from-the-device)
          * [Cursor Control Page](#cursor-control-page)
-   * [Modern Tacx trainers with wireless ANT FE-C](#modern-tacx-trainers-with-wireless-ant-fe-c)
+   * [Protocoll of <em>Smart</em> Tacx trainers with wireless ANT FE-C](#protocoll-of-smart-tacx-trainers-with-wireless-ant-fe-c)
 
 # Hardware Overview
 
@@ -25,7 +36,7 @@ A (manual) magnetic brake is controlled by a bowden cable, which changes the dis
 
 For electrical brakes, some kind of device controls the motor force or an (electrical) magnetic field. 
 
-The unit can be a stand-alone unit or a computer controlled unit. Sometimes the controller is inside the brake and sometimes the controller is an external head unit connected to the brake by wire or wireless. The cable is always a full connected 6P6C RJ12 (RJ-25) cable. The wireless technology of the TACX brakes are always ANT+. But there are two different ANT+ protocols. Older brakes talk a proprietary protocol. The newer brakes talk a portable ANT FE-C protocol (fitness equipment control). 
+The unit can be a stand-alone unit or a (host) computer controlled unit. Sometimes the controller is inside the brake and sometimes the controller is an external head unit connected to the brake by wire or wireless. The cable is always a full connected 6P6C RJ12 (RJ-25) cable. The wireless technology of the TACX brakes are always ANT+. There are two different ANT+ protocols. Older brakes talk a proprietary protocol. The newer brakes talk a portable ANT+ FE-C protocol (fitness equipment control). 
 
 "Wheel On" magnetic brakes are
 
@@ -50,11 +61,11 @@ The unit can be a stand-alone unit or a computer controlled unit. Sometimes the 
 
 * Neo, Neo 2
 
-Tacx calls some of their trainers "*smart*". *Smart* means, that these trainers support the standard ANT FE-C protocol together with Bluetooth. 
+Tacx calls some of their trainers "*smart*". *Smart* means, that these trainers support the newer (standardized) ANT+ FE-C protocol together with Bluetooth 4.0. 
 
-Other name additions are *VR*, *Multiplayer* (typically bundled with software and a steering device). 
+Other name additions are *VR*, *Multiplayer* (typically bundled with TTS software, a steering device and a multiplayer license). 
 
-Note: There is a so called "PC Smart Upgrade (T2990)". This is a bundle with TTS4 (advanced), a wireless "control device" (including a receiver for legacy heart belts) and an USB ANT+ antenna. The "control device" talks the proprietary ANT+ protocol. 
+Note: There is a so called "PC Smart Upgrade (T2990)". This is a bundle with TTS4 (advanced), a wireless "control device" (T2022, with a built-in receiver for legacy heart belts) and an USB ANT+ antenna (T2028). The "control device" talks the old proprietary ANT+ protocol. 
 
 ## Tacx products 
 
@@ -170,14 +181,10 @@ T2250  | EC, 60Hz  | | 2012  | ***i-Flow*** (60 Hz US)  |
 
 Power and incline Limits for Flow trainers are 800W (60 kph) and 6% 
 
-# A closer view on T1902 and T1942 head units
+# A closer look at the T1902 and T1942 head units
 
 The CPU in the "solid" head units are a ezusb an2131s from Cypress that is fairly flexible (see [AN2131](http://www.cypress.com/file/101046/download)).
 
-The eddy-current (magnetic) brake has 6 permanent magnets and a (head unit controlled) electro-magnet. With the electro-magnet switched off, the only magnetic force comes from the permanent magnets.
-What happens if the electromagnet is switched on, depends on the timing of the switching. The source of the magnetic field is you powerline. Half of the period the magnetic field reduces the field of the permanent magnets and the other half of the period the magnetic field increase the magnetic field of the permanent magnets. The head unit switchs the electromagnet on and off synchronized to the powerline frequency depending on the selected load.
-It's is a little like a RPC (reverse phase control) device synced with your powerline frequency.
-NOTE: Literature recommends "phase angle control" for inductive loads, but as far as I understood the brake control TACX uses RPC. Have to verify this.
 
 They do not have
 a non volatile memory beside the eeprom, which contains the initial USB descriptor and the individual device ID. The firmware has to be loaded after every power up (under linux i.e. with the fxload tool).
@@ -190,6 +197,17 @@ You can easily load the firmware with the "fxload" tools under every operating s
 There is a little python script, that can do the thing without any native binaries.
 
 Steering: The game-port protocol. See wikipedia THere is a NE585 (4x NE555) timer inside.
+
+### Controlling the resistance
+
+The eddy-current (magnetic) brakes have 6 permanent magnets (newer brakes have 8 magnets) and the same numer of (head unit controlled) electro-magnets. With the electro-magnets switched off, the only magnetic force comes from the permanent magnets. 
+
+What happens if the electro magnets are switched on, depends on the timing of the switching. The source of the magnetic field is your powerline sinus voltage. On one half of the sinus period, the electro magnetic field reduces (compensates) the field of the permanent magnets and in the other half of the period the electro magnetic field increases the permanent magnetic field.
+
+The head unit switchs the electro magnets on and off, synchronized to the powerline phase to increase or decrease the permant magnetic field. The length of the pulse depends on the selected resistance. 
+
+It's is a little like a RPC (reverse phase control) device synced with your powerline frequency.
+NOTE: Literature recommends "phase angle control" for inductive loads, but as far as I understood the brake control, TACX uses RPC. TODO: Have to verify this!
 
 <pre>
 
