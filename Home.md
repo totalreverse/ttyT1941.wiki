@@ -9,18 +9,18 @@ Table of Contents
    * [Serial Communication between head unit and Fortius brakes](#serial-communication-between-head-unit-and-fortius-brakes)
       * [Data frame](#data-frame)
       * [Marshalling and Checksum](#marshalling-and-checksum)
-   * [Communication Protocolls of cable based trainers](#communication-protocolls-of-cable-based-trainers)
+   * [Communication protocols of cable based trainers](#communication-protocols-of-cable-based-trainers)
       * [T1902 USB 'legacy' protocol: 6 Bytes OUT, 21 Bytes IN](#t1902-usb-legacy-protocol-6-bytes-out-21-bytes-in)
          * [Outbound:](#outbound)
          * [Inbound](#inbound)
       * [Newer USB 12/48 Bytes protocol](#newer-usb-1248-bytes-protocol)
       * [Newer USB 12/64 Bytes protocol](#newer-usb-1264-bytes-protocol)
-   * [Protocoll of older wireless ANT  Tacx trainers](#protocoll-of-older-wireless-ant-tacx-trainers)
+   * [Protocol of older wireless ANT  Tacx trainers](#Protocol-of-older-wireless-ant-tacx-trainers)
       * [Device parameters](#device-parameters)
       * [Commands and Answers](#commands-and-answers)
       * [Regualar Pages from the device](#regualar-pages-from-the-device)
          * [Cursor Control Page](#cursor-control-page)
-   * [Protocoll of <em>Smart</em> Tacx trainers with wireless ANT FE-C](#protocoll-of-smart-tacx-trainers-with-wireless-ant-fe-c)
+   * [Protocol of <em>Smart</em> Tacx trainers with wireless ANT FE-C](#Protocol-of-smart-tacx-trainers-with-wireless-ant-fe-c)
 
 # Hardware Overview
 
@@ -88,14 +88,14 @@ First some notes about 32 and 64 bit compatibility of some of the PC products: T
 Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
 --------------|-----|------|------|-------------|-----------
 T1601  | Brake  | EC, 50    | 199x | Cycleforce ***Excel***/***Basic*** brake | similar, but not identical to Flow brake i.e. New T1904 and T1932 can not drive the old T1601
-T1620  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Excel*** : Bundle with T1601 brake and T1642 head unit 
-T1640  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Grand Excel***: Bundle with T1601 brake and T1642 head unit | also contains a so called 'grand excel USB interface' ?
-T1642  | Unit   | HU, EC, 50 | 1995 ? | Cycleforce ***Excel*** stand-alone head unit (has parallel port to connect PC or Printer)
-T1652  | Unit   | HU, EC, 50  | 1995 ? | Cycleforce ***Basic*** stand-alone head unit 
-T1670  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Basic*** with T1601 brake and T1652 stand-alone head unit
-T1680  | Bundle | EC, 50 |    |   ***Flow*** with magnetic T1901 brake, T1682 head unit and T1690 skyliner
-T1682  | Unit   | HU, EC, 50/60 |    | orange ***Flow*** stand-alone head unit
-T1684  | Bundle | EC, 60 |    | ***Flow*** T1911 brake (US) with T1682 head unit and T1690 skyliner
+T1620  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Excel*** | Bundle with T1601 brake and T1642 head unit 
+T1640  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Grand Excel*** | Bundle with T1601 brake and T1642 head unit | also contains a so called 'grand excel USB interface' ?
+T1642  | Unit   | HU, EC, 50 | 1995 ? | Cycleforce ***Excel*** | stand-alone head unit (has parallel port to connect PC or Printer)
+T1652  | Unit   | HU, EC, 50  | 1995 ? | Cycleforce ***Basic*** | stand-alone head unit 
+T1670  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Basic*** | bundle with T1601 brake and T1652 stand-alone head unit
+T1680  | Bundle | EC, 50 |    |   ***Flow*** | bundle with magnetic T1901 brake, T1682 head unit and T1690 skyliner
+T1682  | Unit   | HU, EC, 50/60 |    | orange ***Flow*** | stand-alone head unit
+T1684  | Bundle | EC, 60 |    | ***Flow*** | bundle with T1911 brake (US) with T1682 head unit and T1690 skyliner
 T1690  | Acc    |        |    | front wheel skyliner
 
 <br/>
@@ -112,15 +112,15 @@ T1912  | Bundle  | EC, 60 |  | ***i-Magic*** bundle 60Hz| T1911 brake, T1902 hea
 T1915  | Upgrade Kit | EC/(MB), 50/60 | | ***i-Magic*** upgrade Kit | T1902 head unit and software
 T1925  | Upgrade Kit | EC/(MB), 50/60 | | ***Fortius*** upgrade kit |  T1932 *Blue Ring* head unit with software (TTS4 Basic?)
 T1930  | Bundle |  | | ***Fortius*** Multiplayer | T1941 (220V/50Hz),T1905 Steering Frame, Software, T1932 [PDF](https://tacx.com/wp-content/themes/tacx/spareparts/T1930_Fortius_Multiplayer_Tech_Info_2009_w.pdf)
-T1932  | Unit | EC/(MB), 50/60 | | *blue ring* head unit
-T1935  | Bundle |  | | ***Fortius*** Multiplayer | T1946 (110V/60Hz), T1932 head unit, T1905 steering, Software, 
+T1932 | Unit   | EC/(MB), 50/60 | | *blue ring* head unit
+T1935 | Bundle |  | | ***Fortius*** Multiplayer | T1946 (110V/60Hz), T1932 head unit, T1905 steering, Software, 
 T1940 | Bundle |  | | ***Fortius*** Bundle 220V/50Hz | T1941, T1932 (NO  steering frame, and NO one year multiplayer license)
-T1941 | Brake |  | | ***Fortius*** Motorbrake   220V/50Hz
-T1949.50| Acc |  | | ***Fortius*** power unit   220V/50Hz 
-T1942 | Unit |  | | ***Fortius*** *solid blue* head unit
+T1941 | Brake  |  | | ***Fortius*** Motorbrake   220V/50Hz
+T1949.50| Acc  |  | | ***Fortius*** power unit   220V/50Hz 
+T1942 | Unit   |  | | ***Fortius*** *solid blue* head unit
 T1945 | Bundle |  | | ***Fortius*** Bundle 110V/60Hz | T1946, T1932 (NO steering frame, and NO one year multiplayer license)
-T1946 | Brake |  | | ***Fortius*** Motorbrake   110V/60Hz
-T1949.50| Acc |  | | ***Fortius*** power unit   110V/60Hz 
+T1946 | Brake  |  | | ***Fortius*** Motorbrake   110V/60Hz
+T1949.50| Acc  |  | | ***Fortius*** power unit   110V/60Hz 
 
 <br/>
 
@@ -140,16 +140,16 @@ Vortex max power 950W (60 kph)
 <br/>
 
 Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
---------------|-----|------|------|-------------|-----------
-T2000 | Bundle | MB | 2012 | ***i-Genius*** Multiplayer | brake with T2022, T2028, TTS4 software, T2420 steering (blacktrack) and multiplayer license 
-T2010 | Bundle | MB| | ***i-Genius*** Multiplayer smart | probably later rebranded to Genius Smart (T2080), 
-T2020 | Bundle | MB| | ***i-Genius***  |  brake with T2022, T2028, TTS4 software
-T2022	| Acc | MB| | ANT+ Controller | Bushido, Genius/Ironman interface 'blue ufo' handle bar controller talking legacy ANT+ protocol
-T2028	| Acc | MB| | ANT+ Antenna | USB ANT+ receiver with antenna and a long USB cable 
-T2050 | Bundle | MB| | ***Ironman*** | Rebranded T2020 i-Genius ?
-T2060 | Bundle | MB| | ***Ironman*** smart | Rebranded T2080FC plus World Championship Kona DVD
+------|--------|---|------|-------------|-----------
+T2000 | Bundle | MB| 2012 | ***i-Genius*** Multiplayer | brake with T2022, T2028, TTS4 software, T2420 steering (blacktrack) and multiplayer license 
+T2010 | Bundle | MB|      | ***i-Genius*** Multiplayer smart | probably later rebranded to Genius Smart (T2080), 
+T2020 | Bundle | MB|      | ***i-Genius***  |  brake with T2022, T2028, TTS4 software
+T2022 | Acc    | MB|      | ANT+ Controller | Bushido, Genius/Ironman interface 'blue ufo' handle bar controller talking legacy ANT+ protocol
+T2028 | Acc    | MB|      | ANT+ Antenna | USB ANT+ receiver with antenna and a long USB cable 
+T2050 | Bundle | MB|      | ***Ironman*** | Rebranded T2020 i-Genius ?
+T2060 | Bundle | MB|      | ***Ironman*** smart | Rebranded T2080FC plus World Championship Kona DVD
 T2080 | Bundle | MB| 2015 | ***Genius*** Smart | ANT+ FE-C and Bluetooth, controlled via App
-T2080FC | Bundle | MB | | ***Genius*** Smart Full Connect | ANT+ FE-C and Bluetooth plus T2022, T2028, TTS4 software
+T2080FC| Bundle| MB|      | ***Genius*** Smart Full Connect | ANT+ FE-C and Bluetooth plus T2022, T2028, TTS4 software
 
 Power and incline Limits for Genius trainers are 2000W and 20% 
 
@@ -159,11 +159,11 @@ Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
 --------------|-----|------|------|-------------|-----------
 T2162 | | | | (green) i-vortex head unit?	 | green sides, ANT+ wireless
 T2170 | | | | ***i-Vortex*** | 
-T2171	| | | | | i-Vortex resistance unit 110/230 Volt
-T2172	| | | | ***i-Vortex*** head unit | white/gray with blue sides, ANT+ wireless
-T2179	| | | | | Skyliner, vortex, i-vortex, Flow ...
+T2171 | | | | | i-Vortex resistance unit 110/230 Volt
+T2172 | | | | ***i-Vortex*** head unit | white/gray with blue sides, ANT+ wireless
+T2179 | | | | | Skyliner, vortex, i-vortex, Flow ...
 T2180 | | | | ***Vortex*** Smart | 
-T2181	| | | | | Vortex Smart resistance unit
+T2181 | | | | | Vortex Smart resistance unit
 T2180FC | | | | ***Vortex*** Smart Full connect |
 
 <br/>
@@ -280,163 +280,24 @@ Pin C#  | dir |          |Dev |   function
 ;     | | | | |____ black  |         --- (L)           --- (L)  (mass?)
 ;     | | | |______ red    |          1  (L)            7  (L)
 ;     | | |________ green  |          3  (L)            3  (L)  (sinus (AC) ~15V internally converted to 0V/~5V)
-;     | |__________ yellow |             --- V_Brake ---   (Voltage/Power from brake 15-18V (T1901) or 5.8V (T1942))
+;     | |__________ yellow |             --- V_Brake ---   (Voltage/Power from brake 15-18V (T1601) or 5.8V (T1942))
 ;     |____________ blue   |     0 and 2 (H)            2  (H)  (3.3v TTL?)
 ;
-;  'noisy' => there is a minor noise-feedback from the other signals
+; Yellow wire: I haven measured the voltage under load. Probably you can power a stand alone head unit with
+;              it - it is not used if you have a host powered head unit
 ;
 ; One can see, that on both devices the important wires are connected to a pin
 ; at the CPU. Unfortunately the serial communication function of the motorbrake
-; is not connected to the serial0-Tx/Rx pins in the 'solid-green' head unit
+; is not connected to the serial0-Tx/Rx pins in the 'solid-green' head units.
 ; The only way to control the motorbrake with the solid-green is to emulate
-; a serial signal with "bitbanging" on PINC.2 (INT0) for Rx and PINC.7 for Tx,
-; which is time critical and more expensive but possible.
-;
-
+; a serial signal by decoding the raw signal on PINC.2 (INT0) for Rx and 
+; by "bitbanging" the data on PINC.7 for Tx, which is time critical and more 
+; expensive - but possible.
 </pre>
 
 
-# Serial Communication between head unit and Fortius brakes
 
-The communication between the head unit and the Fortius motorbrake is a serial 3.3V 'TTL' signal (not RS232) with 19200 baud and 8N1 coding. 
-
-Note: the used timer on the EZ-USB can only generate a 18750 baud signal.
-
-## Data frame
-
-<pre>
-
-; The commands and answers all look like "4-bytes-cmd-header" | Msg-Data | "2-bytes-checksum"
-; the length of the msg is coded in the second byte of the header (header[1])
-; initial Motorbrake command:
-; 02 00 00 00
-;    => short answer from T1941 brake (and what T1904 says instead)
-;     T1941[24+16+2]: 03 0c 00 00 65 09 00 00 ba c4 77 18 08 0c 00 00 [c4 70]
-;     T1904[24+40]:   03 0c 00 00 02 19 00 00 00 00 00 00 00 00 00 00 35 69 00 00 00 00 02 55 64 [00...]
-;
-; Note: If you send 0x02,0x00,0x00,0x00 commands to early (while switching on the brake), the brake 
-; initialization is uncomplete and the brake sends the following answer:
-; 1-2 times:
-;  01 46 46 30 32 30 30 30 30 43 44 46 46 39 44 38 31 17
-;     => ff 02 00 00 cd ff
-; and then:
-;  01 30 33 30 43 30 30 30 30 36 35 30 39 30 30 30 30 42 41
-;  43 34 37 37 31 38 30 38 30 43 00 00 00 00 44 46 36 42 17
-;                                ^^^^^^^^^^^
-; Instead of converted zeros "30 30 30 30" the brake sends real zeros "00 00 00 00"
-; A (valid) checksum is calculated based on "00 00 00 00"
-;
-; standard Motorbrake command:
-;
-; |    Header   |  Message ....
-; |  0  1  2  3 |     4        5     |        6         |  7 |   8  |    9   |      10            11
-; | 01 08 01 00 |  LOAD_LSB LOAD_MSB | PEDALSENSOR_ECHO | 00 | MODE | WEIGHT | CALIBRATE_LSB CALIBRATE_MSB
-;
-; LOAD depends on the operating mode
-;   0. Off-Mode:       set to zero
-;   1. Ergo-Mode:      load = f_power(power)      with f ~= targetpower(Watt) * 13      with power = [0..1000]
-;   2. Slope-Mode:     load = f_resistance(slope) with f ~= (slope(%) + Ds) * (10*5*13) with slope = [-5..20] and Ds = -0.4
-;   3. Calibrate-Mode: load = f_speed(speed)      with f ~= speed(kph) * 290            with speed = [0..20++] (be careful)
-;
-; CALIBRATE adds/reduce the resistance to compensate the friction of the system in Ergo/Slope Mode
-;     Ergo & Slope Mode & Off-Mode:
-;       calibrate = f_calibrate( factor ):  f_calibrate = (factor + 8) * 130              with factor = [-8..8]
-;                      default is factor=0   ===>>   default CALIBRATE = 0x0410
-;          in "Off-Mode" the value probably does not matter
-;     Calibrate-Mode:
-;          set to zero (but probably value does not matter?)
-;
-; ================================================================
-;
-; Default calibration is 0x0410 = 1040 = 80*13 (or 8*130)
-;
-; The Tacx TTS4 software does the calibration at 20 kph (selectedLoad = 0x16a3).
-; If the 'gauge' is perfect in the "green" middle of the calibration bar, then TTS4 sets the
-; calibration value to 0x0492 (90*13)
-;
-; The calibration value is exactly the negated value you can read as "currentLoad", when 
-; running the calibration at 20 kph.
-; You start the calibration with 20 kph and the avg. load is for example about 0xfb70 
-; => 0x10000-0xFB70 = 0x490 
-; => rounded to multiples of 13 this is 0x492
-;
-; ================================================================
-;
-;    PEDALSENSOR_ECHO:
-;        necessary? -> set Bit 0 (=0x1) to echo the pedal-sensor event from bit 0 of byte 42 of brake answer frame
-;
-;    WEIGHT:
-;        Off-Mode:       set to default 0x52 (probably value does not matter)
-;        Ergo-Mode:      set weight to 0x0a to enable ergo mode
-;        Slope-Mode:     set total weight of rider+bike to control simulated resistance
-;        Calibrate-Mode: set to default 0x52 (probably value does not matter)
-;
-;    MODE:
-;        Off-Mode:           set to "0"
-;        Ergo- & Slope-Mode: set to "2" (to distinguish between ergo & slope: set the weight: see above)
-;        Calibrate-Mode:     set to "3"
-;
-;    => long answer from brake (and what T1904 says instead)
-;     T1941[24+23+1]: 03 13 02 00 00 00 00 00 00 00 f0 61 00 00 00 00 80 06 00 00 00 00 02 [e5] // one byte checksum fragment
-;     T1904[24+40]:   03 13 02 00 00 00 00 00 00 00 00 00 0f 04 0f 04 43 a8 00 00 00 00 02 55 64 [00...]
-;     T1932[24+40]:   TODO
-;
-; illegal message (a possible testmessage to detect motorbrake):
-; 01
-;    => the middle part and the checksum can vary
-;     T1941[24+6+2] : ff 02 14 00 ce ff [48 4d]    -> little endian is 02FF, 0014, FFCE [cksm]
-;     T1904[24+49]  : normal answer
-;     T1932[24+40]:   TODO
-;
-</pre>
-
-## Marshalling and Checksum 
-
-Before transfering the data to the Fortius brake, the head unit marshalls the data frame and adds a checksum. 
-
-Every frame starts with 0x01 and ends with 0x17.
-
-Every byte is recoded into a Hexcode before going on the wire. So every byte needs two bytes
-on the serial. Every byte is splitted into 4 bit nibbles and converted to ASCII (chracters '0'-'9' and 'A'-'F'). The only exception is the start and end byte (0x01,0x17). They are sent raw.
-
-Python code is:
-<pre>
-def bin2hex(b):
-    if b >= 0 and b < 10:
-        return b + 0x30      # '0'
-    elif b >= 10 and b < 16:
-        return b - 10 + 0x41 # 'A'
-    else:
-        raise NameError("only 4bit nibbles allowed")
-</pre>
-
-There is a 16 bit checksum at the end. (hexcoded the checksum nees 4 bytes on the wire).
-The checksum includes the 0x01 start frame byte, but not the end frame byte.
-
-Python code is:
-<pre>
-def parity16(b):
-    b ^= b >> 8
-    b ^= b >> 4
-    b &= 0xf
-    return (0x6996 >> b) & 1
-
-def checksum(buffer):
-    shiftreg = 0x0000;
-    poly = 0xc001;
-    for a in buffer:
-        tmp = a ^ (shiftreg & 0xff);
-        shiftreg >>= 8;
-
-        if parity16(tmp):
-            shiftreg ^= poly;
-
-        shiftreg ^= tmp << 6;
-        shiftreg ^= tmp << 7;
-    return shiftreg
-</pre>
-
-# Communication Protocolls of cable based trainers
+# Communication protocols of cable based trainers
 
 The TACX USB vendor ID is 0x3561. 
 
@@ -525,6 +386,32 @@ Byte<br/>&#8470;| Description  | Notes
 
 Bytes 17-19: matchs YOUR sticker on head unit backside
 
+<pre>
+// Legacy:
+struct frameCommandImagic {
+    // brake load/resistance
+    uint8_t  load;
+
+    //  Stopwatch Control (0x01/0x04/0x05 pause, 0x00/other values: start)
+    //    3 bits (0-2) are relevant
+    //           0x01 STOP/START  'isRunning'
+    //           0x02 AUTOSTOP  if 'Wheel' < 20
+    //           0x04 AUTOSTART if 'Wheel' >= 20
+    //  To force a start without wheeling you need to a) start the Stopwatch (Bit0=1) and
+    //  and b) disable autostopping (Bit1=0). Bit2 does not matter in this case
+    //
+    //  Auto-Start/Stop is achieved with 0x06
+    //  0x01/0x04/0x05 pause, 0x00/other values: start/continue
+    uint8_t  autostartstop;
+
+    // optional: stopwatch (re)set values (different on older firmwares?)
+    uint8_t  stopwatchSecHigh;
+    uint8_t  stopwatchSecMid;
+    uint8_t  stopwatchSecLow;
+    uint8_t  stopwatchHundreds;
+};
+</pre>
+
 ## Newer USB 12/48 Bytes protocol
 
 All outbound messages are motorbrake command messages, that are just handled as described above. 
@@ -534,16 +421,21 @@ For inbound messages, the first 24 bytes are from the head unit. The second 24 b
 
 The CAD-information is copied from the motorbrake data block to the head unit data block
 
-
-Outbound Version Message 
-
-Bytes &#8470; | Description  | Notes
-----------|--------------|----------
 <pre>
-  02 00 00 00
+struct frame {
+    struct frameHeadUnit   unit;   // size 24 (bytes 0..23)
+    union {
+        uint8_t buf[25+15];        // bytes 24..48 + padding is 49..63
+        struct frameBrakeLong  l;  // size 25
+        struct frameBrakeShort s;
+        struct frameBrakeError e;
+    } brake;
+};
 </pre>
 
-Inbound Version Message  
+### Head unit Inbound (Bytes 0..23)
+
+The first 24 bytes of every inbound message contains data from the head unit. 
 
 <pre>
 struct frameHeadUnit {
@@ -556,7 +448,7 @@ struct frameHeadUnit {
     uint8_t     unused2;            // 10       random artefact from uncleared IN2BUF?
     uint16_t    heartRate;          // 11..12   in BPM - T1942: MSB always zero
     uint8_t     buttons;            // 13
-    //uint8_t     rxErrorCode;      // 14       0xfb= RX-Checksum Error, 0xfe=RX-bufferoverrun [in Frame from Motorbrake]
+    //uint8_t     rxErrorCode;      // 14       0xfb= RX-Checksum Error, 0xfe=RX-bufferoverrun [in data frame from Motorbrake]
     uint8_t     unused3:1;          // 14.0     zero
     uint8_t     heartDetect:1;      // 14.1     bit is 'in sync' with RED LED
     uint8_t     unused4:6;          // 14.2..14.6 zero
@@ -568,27 +460,38 @@ struct frameHeadUnit {
 };
 </pre>
 
+### Version Message 
+
+Outbound
+
+Bytes &#8470; | Description  | Notes
+----------|--------------|----------
+0..3  | Version-Command |  ***02 00 00 00*** (0x00000002 if coded as uint32 in LE)
+
+Inbound 
+
 Bytes &#8470; | Description  | Notes
 ----------|--------------|----------
 TODO
 
-Outbound Control Message 
+### Control Message 
+
+Outbound 
 
 Bytes &#8470; | Description  | Notes
 ----------|--------------|----------
+0...3 | Controll-Command | 01 08 01 00 (LE coded 0x00010801 as uint32)
+4, 5<br/>(LE) | Power, Incline, Speed  | depends on 'mode' value<br/>Fortius: Power 50-1000w, Incline -5..20%
+6    | Pedal echo | Host software should echo the pedal bit. This is some kind of 'is alive' signaling. 
+7    | 0x00 | always zero ?
+8    | Mode | IDLE/NONE=0, ERGO/SLOPE=2, CALIBRATE/SPEED=3 
+9    | Weight | for ERGO: weight=0x0a; for SLOPE: weight=rider+bike weight in kg, IDLE/NONE: set weight=0x52
+10, 11<br/>(LE)| Calibrate| in mode "0" and "2": val = (calibrate + 8) * 130 with calibrate [-8..8] - set to "0" while calibrating (mode 3)
+
 <pre>
-  01 08 01 00  ................
-
-struct frameCommandFortius {
-    struct frameHeader header;
-
-    uint16_t force;      // 0..1 : load,force,resistance, slope -- 50-1000w on a Fortius
-    uint8_t  pedalecho;  // 2
-    uint8_t  zero0;      // 3
-    uint8_t  mode;       // 4 IDLE/NONE=0, ERGO/SLOPE=2, CALIBRATE/SPEED=3
-    uint8_t  weight;     // 5 for ERGO: weight=0x0a; for SLOPE: weight=rider+bike weight in kg, IDLE/NONE: set weight=0x52
-    uint16_t calibrate;  // 6..7 (in mode "0" and "2" it is: val = (calibrate + 8) * 130 with calibrate [-8..8] - set to "0" while calibrating (mode 3)
-};
+ |    Header   |  Payload Message ....
+ |  0  1  2  3 |     4        5     |     6      |  7 |   8  |    9   |   10      11
+ | 01 08 01 00 |  LOAD_LSB LOAD_MSB | PEDAL_ECHO | 00 | MODE | WEIGHT | CAL_LSB CAL_MSB
 </pre>
 Inbound Control Message  
 
@@ -608,7 +511,7 @@ struct frameBrakeLong {
     uint32_t    distance;           // 28..31  total distance
     uint16_t    speed;              // 32..33  wheel speed in kmh ~= speed / 290
     uint16_t    unknown34_35;       // 34..35  increases if you accelerate, bit 0..2 always zero
-    uint16_t    unknown36_37;       // 36..37  Changes similar to 38..39 on T1904 - probably avg. power
+    uint16_t    unknown36_37;       // 36..37  Avg. power? Changes similar to 38..39 on T1904
 
     // ERGO:  LOAD = 128 * Watts / 10         => Watts  = 10 * LOAD / 128
     // SLOPE: LOAD = 128 * 10 * slope% + 512  => Slope% = (LOAD - 512) / 128 / 10
@@ -618,7 +521,7 @@ struct frameBrakeLong {
     uint8_t     unknown43;          // 43
     uint8_t     cadence;            // 44 in RPM
     uint8_t     unknown45;          // 45 (value > 0x00 when accelerating )
-    uint8_t     modeEcho;           // 46 motor brake bounces/echos the mode-byte from command-frame
+    uint8_t     modeEcho;           // 46 motor brake echos the mode-byte from command-frame
     uint8_t     checksumLSB;        // 47 fragemented checksum
     // Standard 48 byte frame ends here - we added checksumMSB
     uint8_t     checksumMSB;        // 48 fragemented checksum
@@ -643,44 +546,6 @@ struct frameBrakeError {
     uint8_t     checksumMSB;
 };
 
-
-struct frame {
-    struct frameHeadUnit   unit;   // size 24 (bytes 0..23)
-    union {
-        uint8_t buf[25+15];        // bytes 24..48 + padding is 49..63
-        struct frameBrakeLong  l;  // size 25
-        struct frameBrakeShort s;
-        struct frameBrakeError e;
-    } brake;
-};
-
-
-
-
-// Legacy:
-struct frameCommandImagic {
-    // brake load/resistance
-    uint8_t  load;
-
-    //  Stopwatch Control (0x01/0x04/0x05 pause, 0x00/other values: start)
-    //    3 bits (0-2) are relevant
-    //           0x01 STOP/START  'isRunning'
-    //           0x02 AUTOSTOP  if 'Wheel' < 20
-    //           0x04 AUTOSTART if 'Wheel' >= 20
-    //  To force a start without wheeling you need to a) start the Stopwatch (Bit0=1) and
-    //  and b) disable autostopping (Bit1=0). Bit2 does not matter in this case
-    //
-    //  Auto-Start/Stop is achieved with 0x06
-    //  0x01/0x04/0x05 pause, 0x00/other values: start/continue
-    uint8_t  autostartstop;
-
-    // optional: stopwatch (re)set values (different on older firmwares?)
-    uint8_t  stopwatchSecHigh;
-    uint8_t  stopwatchSecMid;
-    uint8_t  stopwatchSecLow;
-    uint8_t  stopwatchHundreds;
-};
-
 // internal EZ USB eeprom
 struct eeprom {
     uint8_t  loadType;   // 0xB0 -> reduced USB descriptor, 0xB2 => load firmware from eeprom
@@ -694,7 +559,7 @@ struct eeprom {
 
 </pre>
 
-## Newer USB 12/64 Bytes protocol
+## Difference of USB 12/64 Bytes protocol (head units T1904, T1932)
 
 The T1904 and T1935 can handle both brake types: magnetic brakes and the motor brakes (but for some reason not the old T1601 magentic brake). Because there is no serial communication between the head unit and the magnetic brakes, the head unit emulates the (serial) data frames when it is connected to a magnetic brake. 
 
@@ -706,9 +571,163 @@ If there is no steering connected the head units sends a little higher default v
 
 <br/>
 
-# Protocoll of older wireless ANT+ Tacx trainers
+# Serial Communication between head unit and Fortius brakes
 
-All devices are using the default ANT+ network key. The default key is set after a reset of the ANT dongle. Please send a ANT reset command to the usb dongle to (re)set all you networks to the default network key.
+The communication between the head unit and the Fortius motorbrake is a serial 3.3V 'TTL' signal (not RS232) with 19200 baud and 8N1 coding. 
+Note: the used timer on the EZ-USB can only generate a 18750 baud signal.
+
+## Data frame
+
+<pre>
+
+; The commands and answers all look like "4-bytes-cmd-header" | Msg-Data | "2-bytes-checksum".
+; The length of the msg is coded in the second byte of the header (header[1])
+; initial Motorbrake command:
+; 02 00 00 00
+;    => short answer from T1941 brake (and what T1904 says instead)
+;     T1941[24+16+2]: 03 0c 00 00 65 09 00 00 ba c4 77 18 08 0c 00 00 [c4 70]
+;     T1904[24+40]:   03 0c 00 00 02 19 00 00 00 00 00 00 00 00 00 00 35 69 00 00 00 00 02 55 64 [00...]
+;
+; Note: If you send 0x02,0x00,0x00,0x00 commands too early (while switching on the brake), the brake 
+; initialization is uncomplete and the brake sends the following answer:
+; 1-2 times:
+;  01 46 46 30 32 30 30 30 30 43 44 46 46 39 44 38 31 17
+;     => ff 02 00 00 cd ff
+; and then:
+;  01 30 33 30 43 30 30 30 30 36 35 30 39 30 30 30 30 42 41
+;  43 34 37 37 31 38 30 38 30 43 00 00 00 00 44 46 36 42 17
+;                                ^^^^^^^^^^^
+; Instead of converted zeros "30 30 30 30" the brake sends real zeros "00 00 00 00"
+; A (valid) checksum is calculated based on "00 00 00 00"
+;
+;
+; LOAD depends on the operating mode
+;   0. Off-Mode:       set to zero
+;   1. Ergo-Mode:      load = f_power(power)      with f ~= targetpower(Watt) * 13      with power = [0..1000]
+;   2. Slope-Mode:     load = f_resistance(slope) with f ~= (slope(%) + Ds) * (10*5*13) with slope = [-5..20] and Ds = -0.4
+;   3. Calibrate-Mode: load = f_speed(speed)      with f ~= speed(kph) * 290            with speed = [0..20++] (be careful)
+;      => Calibration wheel-turning starts after you pushed it over 5 kph by hand or by padeling (be careful)
+;
+; CALIBRATE adds/reduce the resistance to compensate the friction of the system in Ergo/Slope Mode
+;     Ergo & Slope Mode & Off-Mode:
+;       calibrate = f_calibrate( factor ):  f_calibrate = (factor + 8) * 130              with factor = [-8..8]
+;                      default is factor=0   ===>>   default CALIBRATE = 0x0410
+;          in "Off-Mode" the value probably does not matter
+;     Calibrate-Mode:
+;          set to zero (but probably value does not matter?)
+;
+; ================================================================
+;
+; Default calibration is 0x0410 = 1040 = 80*13 (or 8*130)
+;
+; The Tacx TTS4 software does the calibration at 20 kph (selectedLoad = 0x16a3).
+; If the 'gauge' of the calibration screen is perfect in the "green" middle of the calibration bar, then TTS4 sets the
+; calibration value to 0x0492 (= 90*13) 
+;
+; How to find the calibration value without starting the TTS4 software:
+; The calibration value is exactly the negated value you can read as "currentLoad" (Byte# 38 and 39 in a 48 bytes data frame)
+; when running the calibration at 20 kph.
+; For example: You start the calibration for 20 kph and the avg. load is about 0xfb70 then
+; => 0x10000-0xFB70 = 0x490 
+; => rounded to multiples of 13 this is 0x492
+;
+; ================================================================
+;
+;    PEDALSENSOR_ECHO:
+;        necessary? -> set Bit 0 (=0x1) to echo the pedal-sensor event from bit 0 of byte 42 of brake answer frame
+;
+;    WEIGHT:
+;        Off-Mode:       set to default 0x52 (probably value does not matter)
+;        Ergo-Mode:      set weight to 0x0a to enable ergo mode
+;        Slope-Mode:     set total weight of rider+bike to control simulated resistance
+;        Calibrate-Mode: set to default 0x52 (probably value does not matter)
+;
+;    MODE:
+;        Off-Mode:           set to "0"
+;        Ergo- & Slope-Mode: set to "2" (to distinguish between ergo & slope: set the weight: see above)
+;        Calibrate-Mode:     set to "3"
+;
+;    => long answer from brake (and what T1904 says instead)
+;     T1941[24+23+1]: 03 13 02 00 00 00 00 00 00 00 f0 61 00 00 00 00 80 06 00 00 00 00 02 [e5] // one byte checksum fragment
+;     T1904[24+40]:   03 13 02 00 00 00 00 00 00 00 00 00 0f 04 0f 04 43 a8 00 00 00 00 02 55 64 [00...]
+;     T1932[24+40]:   TODO
+;
+; illegal message (a possible testmessage to detect motorbrake):
+; 01
+;    => the middle part and the checksum can vary
+;     T1941[24+6+2] : ff 02 14 00 ce ff [48 4d]    -> little endian is 02FF, 0014, FFCE [cksm]
+;     T1904[24+49]  : normal answer
+;     T1932[24+40]:   TODO
+;
+</pre>
+
+## Marshalling and Checksum 
+
+Before transfering the data to the Fortius brake, the head unit marshalls the data frame and adds a checksum. 
+
+Every frame starts with 0x01 and ends with 0x17.
+
+Every byte is recoded into a Hexcode before going on the wire. So every byte needs two bytes
+on the serial. Every byte is splitted into 4 bit nibbles and converted to ASCII (chracters '0'-'9' and 'A'-'F'). The only exception is the start and end byte (0x01,0x17). They are sent raw.
+
+Python code is:
+<pre>
+def hex2bin(b):
+    if b >= 0x30 and b <= 0x39:
+        # '0'..'9'
+        return b - 0x30
+    elif b >= 0x41 and b <= 0x46:
+        # 'A'..'F'
+        return b + 10 - 0x41
+    elif b >= 0x61 and b <= 0x66:
+        # 'a'..'f'
+        return b + 10 - 0x61
+    # Fallback to handle case with wrong initialized brake
+    elif b == 0x0:
+        return 0
+    else:
+        raise NameError("only Ascii Hex chars allowed")
+
+def bin2hex(b):
+    if b >= 0 and b < 10:
+        return b + 0x30      # '0'
+    elif b >= 10 and b < 16:
+        return b - 10 + 0x41 # 'A'
+    else:
+        raise NameError("only 4bit nibbles allowed")
+</pre>
+
+There is a 16 bit checksum at the end. (hexcoded the checksum nees 4 bytes on the wire).
+The checksum includes the 0x01 start frame byte, but not the end frame byte.
+
+Python code is:
+<pre>
+def parity16(b):
+    b ^= b >> 8
+    b ^= b >> 4
+    b &= 0xf
+    return (0x6996 >> b) & 1
+
+def checksum(buffer):
+    shiftreg = 0x0000
+    poly = 0xc001
+    for a in buffer:
+        tmp = a ^ (shiftreg & 0xff)
+        shiftreg >>= 8
+
+        if parity16(tmp):
+            shiftreg ^= poly
+
+        tmp ^= tmp << 1
+        shiftreg ^= tmp << 6
+
+    return shiftreg
+</pre>
+
+
+# Protocol of older wireless ANT+ Tacx trainers
+
+All devices are using the default ANT+ network key. The default key is set after a reset of the ANT dongle. Please send a ANT reset command to the USB dongle to (re)set all you networks to the default network key.
 
 ## Device parameters
 
@@ -754,9 +773,9 @@ Status    | Value | Notes
 
 <br/>
 
-## Regualar Pages from the device
+## Regular Pages from the device
 
-Every devices send regualar data pages.
+Every devices send regular data pages.
 
 ### Cursor Control Page 
 
@@ -775,7 +794,7 @@ Byte 2 contains a 4 bit (OR-ed) value with
 
 <br/>
 
-# Protocoll of *Smart* Tacx trainers with wireless ANT FE-C
+# Protocol of *Smart* Tacx trainers with wireless ANT FE-C
 
 Not much to describe here. The brake talks standard ANT FE-C 
 
