@@ -69,6 +69,17 @@ Note: There is a so called "PC Smart Upgrade (T2990)". This is a bundle with TTS
 
 ## Tacx products 
 
+### Cable based USB head units
+
+![Classic head units](headunits.jpeg)
+
+* T1904 green-ring headunit (Upper left)
+* T1932 blue-ring (Upper right)
+* T1902 solid-green (Lower left)
+* T1942 solid-blue (Lower right) 
+
+### Tacx product number overview 
+
 ***WIP***
 
 Abbreviation | Description             
@@ -293,8 +304,21 @@ Pin C#  | dir |          |Dev |   function
 ; a serial signal by decoding the raw signal on PINC.2 (INT0) for Rx and 
 ; by "bitbanging" the data on PINC.7 for Tx, which is time critical and more 
 ; expensive - but possible.
-</pre>
 
+
+#      __|^^^|__
+#    _|         |_  original|
+#    |           |  cable   | T1941: motor brake               (T1901 eddy current brake)
+#    |           |  color   |
+#    |6 5 4 3 2 1|  ----------------------------------------------------------------------------
+#     | | | | | |__ white   | T1941: not used                   (T1901: CAD sensor)
+#     | | | | |____ black   | T1941  GND                        (T1901: also GND)
+#     | | | |______ red     | T1941: Brake-Rx, Host-Tx (3.3V !) (T1901: magnetic field 'PWM' switch)
+#     | | |________ green   | T1941: not used                   (T1901: powerline sinus +/- 20V)
+#     | |__________ yellow  | T1941: ~6V                        (T1901: >12V) (maybe to power stand-alone head units?)
+#     |____________ blue    | T1941: Brake-Tx, Host-Rx (3.3v !) (T1901: wheel signal)
+#
+</pre>
 
 
 # Communication protocols of cable based trainers
@@ -561,13 +585,17 @@ struct eeprom {
 
 ## Difference of USB 12/64 Bytes protocol (head units T1904, T1932)
 
-The T1904 and T1935 can handle both brake types: magnetic brakes and the motor brakes (but for some reason not the old T1601 magentic brake). Because there is no serial communication between the head unit and the magnetic brakes, the head unit emulates the (serial) data frames when it is connected to a magnetic brake. 
+The T1904 and T1932 can handle both cable based brake types: magnetic brakes and the motor brakes (but for some reason not the old T1601 magnetic brake). 
+Once, the protocol was developed to handle the Fortius motor brake via a serial communication the head units emulates the data frame of the serial communication, when the head unit is connected to a magnetic (eddy current) brake. Beside the case color (light blue, light lemon green) and the different USB id (3561:1904 and 3561:1932), there is (as far as I know) NO difference between T1904 and T1932 head units. 
 
-The checksum in byte 47 is always a static value and bytes 48 to 63 are padded with zeros.
+If the head unit is not connected to a magnetic brake, or the brake is not powered, the head unit sends 24 byte frames. When connected to a (powered) magnetic brakes, every received frame is 64 bytes long. So, even if you do not send any commands to the head unit, the head units sends 64 byte frames.  
 
-When connected to magentic brakes every received frame is 64 bytes long. There are no 24 byte answers.
+When sending 64 bytes, the checksum byte # 47 has a static value of 0x55. Byte #48 has static value 0x64. Bytes 49..63 are zeros.
 
-If there is no steering connected the head units sends a little higher default value.
+If there is no steering connected the head units sends a little higher default value (0x0a0d = 2573). When connected the steering values typically are between 0x300 (full right) and 0x500 (full left). Byte #46 changes to a fixed value of 0x02 after sending ANY data to the head unit. So this value do not longer 'bounces' the 'mode' value of a run command. 
+
+Bytes #40, 41 is the 'bounced' value of the 'load' value of a run command. 
+Idling, bytes #36,37 and bytes #38,39 are 0x040f.
 
 <br/>
 
@@ -579,6 +607,66 @@ Note: the used timer on the EZ-USB can only generate a 18750 baud signal.
 ## Data frame
 
 <pre>
+
+# The command- and answer-frames all look like: "4-bytes-header" | Message-Data | "2-bytes-checksum"
+# the length of the msg is coded in the second byte of the header (header[1])
+# Before sending to the serial line, the whole frame is converted into 'readable' Hex-Values (ascii 0-9,A-F).
+#
+# Motorbrake "version" command: (cmd=0x02, no message date)
+# 02 00 00 00
+#    => T1941 brake sends a short version message. i.e.:
+#
+#     T1941[16+2]: 03 0c 00 00 65 09 00 00 ba c4 77 18 08 0c 00 00 [c4 70]
+#                  |--part1--| |--part2--| |--part3--| |--part4--|
+#
+# part1: Header 03=respose, 0xc size of paket (here 12 bytes of part2,part3,part4)
+# part2: Firmware version, little endian, here "0.0.9.65"
+# part3: Serial of YOUR motorbrake (not the head unit), little endian, here 0x1877c4ba = 41.05.02330
+#        =>  41 (brake type=1941) 05 (year) 02330 (MY motorbrake serial)
+# part4: unknown additional version
+#
+# Note: If you send 0x02,0x00,0x00,0x00 as first command or while switching on the brake,
+#       the brake initialize not all parts in the buffer and sends the following answers
+#   while switching on 1-2 times (raw):
+#    01 46 46 30 32 30 30 30 30 43 44 46 46 39 44 38 31 17
+#       => ff 02 00 00 cd ff [checksum: 9d 81] (decoded)
+#   and then (raw):
+#
+#     [01] 30 33 30 43 30 30 30 30 36 35 30 39 30 30 30 30
+#          41 42 43 34 37 37 31 38 30 38 30 43 00 00 00 00
+#     [Checksum: 44 46 36 42] [17]             ^^^^^^^^^^^
+#                                              |||||||||||
+#   Înstead of 30 30 30 30 the brake sends probably uninitialized "00 00 00 00"
+#   The checksum is calculated based on "00 00 00 00"
+# After sending a 'normal' command with a 'longer' answer this part of the answer contains
+# 'valid' ascii-hex values (probably the unchanged values of the previous 'longer' command)
+#
+#
+# standard Motorbrake command:
+#  0  1  2  3    4        5      6  7      8              9       10            11
+# 01 08 01 00 LOAD_LSB LOAD_MSB 00 00 CAD_BOUNCE(0x01) WEIGHT CALIBRATE_LSB CALIBRATE_MSB
+#    => with LOAD ie 0x0680 and CALIBRATE = 0x0410
+#    => long answer from brake
+#     T1941[23+1]: 03 13 02 00 00 00 00 00 00 00 f0 61 00 00 00 00 80 06 00 00 00 00 02 [cc cc]
+#
+# illegal message (a possible testmessage to detect motorbrake):
+# 01
+#    => the middle part and the checksum can vary
+#     T1941[6+2] : ff 02 14 00 ce ff [48 4d]    -> little endian is 02FF, 0014, FFCE [cksm]
+#
+# Command Modes
+#  Off-Mode
+#     mode="0"  LOAD=0, weight = 0x52, calibrate does not matter
+#
+#  Ergo-Mode: you give target power, brake controls resistance
+#     mode="2"  LOAD ~= targetPower (in watts) * 13, weight = 0x0a, calibrate as necessary (0x410 = 8*130 is default)
+#
+#  Slope-Mode: you give the "slope", brake simulates a force (power = force * distance)
+#     mode="2"  LOAD ~= (slope (in %) - 0.4) * 650, weight = total weight of rider and bike, calibrate as necessary (0x410 = 8*130 is default)
+#
+#  "3" Calibrate Mode: you give a speed, the brake turns the wheel and measures the power -> calibration depends on the necessary power to turn the wheel
+#     LOAD = speed(in kmh) * 290, weight = 0x52, calibrate=0
+
 
 ; The commands and answers all look like "4-bytes-cmd-header" | Msg-Data | "2-bytes-checksum".
 ; The length of the msg is coded in the second byte of the header (header[1])
@@ -724,6 +812,68 @@ def checksum(buffer):
     return shiftreg
 </pre>
 
+
+## Build your own controller
+
+If you have a motor brake, you can build your own controlling device instead of using a Tacx head unit.
+
+**It is HIGHLY recommend to use 3.3V TTL logic, because the brake is very probably not 5V tolerant**
+
+I tried it with a (standalone) Raspi W Zero and with a 1$ CH341 budget USB2TTL device.
+
+If you do not like to solder or crimp your own cable: 
+
+From 'Makeblock' there is a cable with a RJ12/RJ25 (6p6c) socket on one side an Dupont sockets on the other side. Price is about 2$-3$ for a bundle with two cables. The Makeblock part no. is MB14230. They even use the same wire colors as the original cable. 
+
+The cable is only 20cm long, but with a full connected female-female 6p6c adapter,you can use the original cable in addition. 
+
+Alternatively, you can also use a USB extension cable. 
+
+</pre>
+
+### CH341 budget USB2TTY
+
+Just wire USB/TTL-GND to RJ12-Pin 2 (black, GND), USB/TTL-Tx to RJ12-Pin 3 (Red, Host-Tx, Brake Rx) and USB/TTL-Rx to RJ12-Pin 6 (blue, Host-Rx, Brake Tx).
+
+![CH341 with serial](ch341.jpeg)
+
+<pre>
+Set permissions for '/dev/ttyUSBx' where 'x' is YOUR serial USB->serial adatper
+=> typically /dev/ttyUSB0 if you have only one adapter connected to your PC
+
+1. solution: every time after you plugged in the adapter (here: /dev/ttyUSB0)
+  sudo chmod 666 /dev/ttyUSB0
+
+2. solution: add your user to the group, that 'owns' the ttyUSB device (typically 'dialout')
+  sudo adduser $USER dialout
+
+3a. solution: add a rule (here for everyone!) to /etc/udev/rules.d/ i.e. '99-myttyusb.rules' with
+  KERNEL=="ttyUSB[0-9]*",MODE="0666"
+
+3b. only for a specific adapter (here: 1a86:7523 QinHeng Electronics HL-340 USB-Serial adapter)
+  ACTION=="add", KERNEL=="ttyUSB[0-9]*", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", MODE="0666"
+</pre>
+
+### Raspberry Pi
+
+On Raspi GND is Pin 6, Tx is Pin 8 and Rx is Pin 10. 
+
+![Raspi with serial](raspi.jpeg)
+
+<pre>
+# If you connect the brake directly to Raspi's GPIO 14 and GPIO 15 do no forget to make the
+# UART accessable via /dev/ttyAMA0 by adding:
+#     enable_uart=1
+#     dtoverlay=pi3-disable-bt
+# to your /boot/config.txt. I recommend to first test the serial with a simple loopback test before
+# you connect the brake just to make sure the you talk to the serial via /dev/ttyAMA0.
+# Calling "./ttyT1941.py -d /dev/ttyAMA0" (in loopback) should print something like 
+#   Using /dev/ttyAMA0
+#   bytearray(b'\x02\x00\x00\x00')
+#   bytearray(b'\x02\x00\x00\x00')
+#   ......
+#
+</pre>
 
 # Protocol of older wireless ANT+ Tacx trainers
 
