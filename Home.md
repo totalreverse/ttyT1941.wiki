@@ -610,7 +610,7 @@ The T1904 and T1932 can handle both cable based brake types: magnetic brakes and
 Once, the protocol was developed to handle the Fortius motor brake via a serial communication the headunits emulates the data frame of the serial communication, when the headunit is connected to a magnetic (eddy current) brake. Beside the case color (light blue, light lemon green) and the different USB id (3561:1904 and 3561:1932), there is (as far as I know) NO difference between T1904 and T1932 headunits. 
 
 The newer headunits do not longer use a AN2141 (EZ-USB) processor. Instead, they use an NXP LPC2141 (FBD64) with 32 kB Flash, 8 kb RAM and 2 kB USB RAM [Link](https://www.nxp.com/docs/en/data-sheet/LPC2141_42_44_46_48.pdf).  
-![pcbT1932.jpeg](PCB of T1932)
+![PCB of T1932](pcb1932.jpeg)
 
 If the headunit is not connected to a magnetic brake, or the brake is not powered, the headunit sends 24 byte frames. When connected to a (powered) magnetic brakes, every received frame is 64 bytes long. So, even if you do not send any commands to the headunit, the headunits sends 64 byte frames.  
 
