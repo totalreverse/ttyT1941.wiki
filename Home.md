@@ -4,9 +4,9 @@ Table of Contents
    * [Table of Contents](#table-of-contents)
    * [Hardware Overview](#hardware-overview)
       * [Tacx products](#tacx-products)
-   * [A closer look at the T1902 and T1942 head units](#a-closer-look-at-the-t1902-and-t1942-head-units)
+   * [A closer look at the T1902 and T1942 headunits](#a-closer-look-at-the-t1902-and-t1942-head-units)
       * [Controlling the resistance](#controlling-the-resistance)
-   * [Serial Communication between head unit and Fortius brakes](#serial-communication-between-head-unit-and-fortius-brakes)
+   * [Serial Communication between headunit and Fortius brakes](#serial-communication-between-head-unit-and-fortius-brakes)
       * [Data frame](#data-frame)
       * [Marshalling and Checksum](#marshalling-and-checksum)
    * [Communication protocols of cable based trainers](#communication-protocols-of-cable-based-trainers)
@@ -36,7 +36,7 @@ A (manual) magnetic brake is controlled by a bowden cable, which changes the dis
 
 For electrical brakes, some kind of device controls the motor force or an (electrical) magnetic field. 
 
-The unit can be a stand-alone unit or a (host) computer controlled unit. Sometimes the controller is inside the brake and sometimes the controller is an external head unit connected to the brake by wire or wireless. The cable is always a full connected 6P6C RJ12 (RJ-25) cable. The wireless technology of the TACX brakes are always ANT+. There are two different ANT+ protocols. Older brakes talk a proprietary protocol. The newer brakes talk a portable ANT+ FE-C protocol (fitness equipment control). 
+The unit can be a stand-alone unit or a (host) computer controlled unit. Sometimes the controller is inside the brake and sometimes the controller is an external headunit connected to the brake by wire or wireless. The cable is always a full connected 6P6C RJ12 (RJ-25) cable. The wireless technology of the TACX brakes are always ANT+. There are two different ANT+ protocols. Older brakes talk a proprietary protocol. The newer brakes talk a portable ANT+ FE-C protocol (fitness equipment control). 
 
 "Wheel On" magnetic brakes are
 
@@ -69,9 +69,9 @@ Note: There is a so called "PC Smart Upgrade (T2990)". This is a bundle with TTS
 
 ## Tacx products 
 
-### Cable based USB head units
+### Cable based USB headunits
 
-![Classic head units](headunits.jpeg)
+![Classic headunits](headunits.jpeg)
 
 * T1904 green-ring headunit (Upper left)
 * T1932 blue-ring (Upper right)
@@ -88,47 +88,47 @@ MB        | motor brake
 EC        | eddy current (magnetic) 
 50        | 50 Hz / 230 V (Europe)   
 60        | 60 Hz / 110 V (US)       
-HU        | head unit 
+HU        | headunit 
 RJ12      | RJ12 cable 
 ANT       | legacy ANT+
 ANTFEC    | ANT FE-C controlled
 Acc       | Accessory
 
-First some notes about 32 and 64 bit compatibility of some of the PC products: The (non wireless) PC head units are plain vanilla USB (1.1) and they work with 32 bit and 64 bit. The problem with the older head units is, that TACX do not support a firmware loader for the older firmware and the newer TTS software does not support the older communication protocol of the T1902 firmware. 
+First some notes about 32 and 64 bit compatibility of some of the PC products: The (non wireless) PC headunits are plain vanilla USB (1.1) and they work with 32 bit and 64 bit. The problem with the older headunits is, that TACX do not support a firmware loader for the older firmware and the newer TTS software does not support the older communication protocol of the T1902 firmware. 
 
 Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
 --------------|-----|------|------|-------------|-----------
 T1601  | Brake  | EC, 50    | 199x | Cycleforce ***Excel***/***Basic*** brake | similar, but not identical to Flow brake i.e. New T1904 and T1932 can not drive the old T1601
-T1620  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Excel*** | Bundle with T1601 brake and T1642 head unit 
-T1640  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Grand Excel*** | Bundle with T1601 brake and T1642 head unit | also contains a so called 'grand excel USB interface' ?
-T1642  | Unit   | HU, EC, 50 | 1995 ? | Cycleforce ***Excel*** | stand-alone head unit (has parallel port to connect PC or Printer)
-T1652  | Unit   | HU, EC, 50  | 1995 ? | Cycleforce ***Basic*** | stand-alone head unit 
-T1670  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Basic*** | bundle with T1601 brake and T1652 stand-alone head unit
-T1680  | Bundle | EC, 50 |    |   ***Flow*** | bundle with magnetic T1901 brake, T1682 head unit and T1690 skyliner
-T1682  | Unit   | HU, EC, 50/60 |    | orange ***Flow*** | stand-alone head unit
-T1684  | Bundle | EC, 60 |    | ***Flow*** | bundle with T1911 brake (US) with T1682 head unit and T1690 skyliner
+T1620  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Excel*** | Bundle with T1601 brake and T1642 headunit 
+T1640  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Grand Excel*** | Bundle with T1601 brake and T1642 headunit | also contains a so called 'grand excel USB interface' ?
+T1642  | Unit   | HU, EC, 50 | 1995 ? | Cycleforce ***Excel*** | stand-alone headunit (has parallel port to connect PC or Printer)
+T1652  | Unit   | HU, EC, 50  | 1995 ? | Cycleforce ***Basic*** | stand-alone headunit 
+T1670  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Basic*** | bundle with T1601 brake and T1652 stand-alone headunit
+T1680  | Bundle | EC, 50 |    |   ***Flow*** | bundle with magnetic T1901 brake, T1682 headunit and T1690 skyliner
+T1682  | Unit   | HU, EC, 50/60 |    | orange ***Flow*** | stand-alone headunit
+T1684  | Bundle | EC, 60 |    | ***Flow*** | bundle with T1911 brake (US) with T1682 headunit and T1690 skyliner
 T1690  | Acc    |        |    | front wheel skyliner
 
 <br/>
 
 Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
 --------------|-----|------|------|-------------|-----------
-T1900  | Bundle | EC, 50 | | ***i-Magic*** bundle | T1901 brake, head unit, TTS3 software [PDF](https://tacx.com/support/manuals/oldtrainers/T190025_iMagic_trainer_2008.pdf)
+T1900  | Bundle | EC, 50 | | ***i-Magic*** bundle | T1901 brake, headunit, TTS3 software [PDF](https://tacx.com/support/manuals/oldtrainers/T190025_iMagic_trainer_2008.pdf)
 T1901  | Brake  | EC, 50 |    | ***Flow***, ***i-Magic*** brake 
-T1902  | Unit   | EC/(MB), 50/60 | ?  | *solid green* head unit | Needs firmware after every power up. Compatible to brakes T1601, T1901, T1911 (and even to T1941, T1946 motor brake with special firmware)
-T1904  | Unit   | EC/MB, 50/60 | ?  | *green ring* head unit. | built-in firmware. Can drive brakes T1901, T1911, T1941, T1946. ***NOT*** compatible with T1601
-T1905  | Acc    |  |  | steering frame | for T1901, T1904, T1935, T1942 head units
+T1902  | Unit   | EC/(MB), 50/60 | ?  | *solid green* headunit | Needs firmware after every power up. Compatible to brakes T1601, T1901, T1911 (and even to T1941, T1946 motor brake with special firmware)
+T1904  | Unit   | EC/MB, 50/60 | ?  | *green ring* headunit. | built-in firmware. Can drive brakes T1901, T1911, T1941, T1946. ***NOT*** compatible with T1601
+T1905  | Acc    |  |  | steering frame | for T1901, T1904, T1935, T1942 headunits
 T1911  | Brake  | EC, 60 |  | ***Flow***, ***i-Magic*** brake  (US version)
-T1912  | Bundle  | EC, 60 |  | ***i-Magic*** bundle 60Hz| T1911 brake, T1902 head unit, TTS3 software (US)
-T1915  | Upgrade Kit | EC/(MB), 50/60 | | ***i-Magic*** upgrade Kit | T1902 head unit and software
-T1925  | Upgrade Kit | EC/(MB), 50/60 | | ***Fortius*** upgrade kit |  T1932 *Blue Ring* head unit with software (TTS4 Basic?)
+T1912  | Bundle  | EC, 60 |  | ***i-Magic*** bundle 60Hz| T1911 brake, T1902 headunit, TTS3 software (US)
+T1915  | Upgrade Kit | EC/(MB), 50/60 | | ***i-Magic*** upgrade Kit | T1902 headunit and software
+T1925  | Upgrade Kit | EC/(MB), 50/60 | | ***Fortius*** upgrade kit |  T1932 *Blue Ring* headunit with software (TTS4 Basic?)
 T1930  | Bundle |  | | ***Fortius*** Multiplayer | T1941 (220V/50Hz),T1905 Steering Frame, Software, T1932 [PDF](https://tacx.com/wp-content/themes/tacx/spareparts/T1930_Fortius_Multiplayer_Tech_Info_2009_w.pdf)
-T1932 | Unit   | EC/(MB), 50/60 | | *blue ring* head unit
-T1935 | Bundle |  | | ***Fortius*** Multiplayer | T1946 (110V/60Hz), T1932 head unit, T1905 steering, Software, 
+T1932 | Unit   | EC/(MB), 50/60 | | *blue ring* headunit
+T1935 | Bundle |  | | ***Fortius*** Multiplayer | T1946 (110V/60Hz), T1932 headunit, T1905 steering, Software, 
 T1940 | Bundle |  | | ***Fortius*** Bundle 220V/50Hz | T1941, T1932 (NO  steering frame, and NO one year multiplayer license)
 T1941 | Brake  |  | | ***Fortius*** Motorbrake   220V/50Hz
 T1949.50| Acc  |  | | ***Fortius*** power unit   220V/50Hz 
-T1942 | Unit   |  | | ***Fortius*** *solid blue* head unit
+T1942 | Unit   |  | | ***Fortius*** *solid blue* headunit
 T1945 | Bundle |  | | ***Fortius*** Bundle 110V/60Hz | T1946, T1932 (NO steering frame, and NO one year multiplayer license)
 T1946 | Brake  |  | | ***Fortius*** Motorbrake   110V/60Hz
 T1949.50| Acc  |  | | ***Fortius*** power unit   110V/60Hz 
@@ -137,14 +137,14 @@ T1949.50| Acc  |  | | ***Fortius*** power unit   110V/60Hz
 
 Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
 --------------|-----|------|------|-------------|-----------
-T1960 | Bundle | EC, 50 | 2008 | ***Vortex*** bundle | T1961 brake and (legacy) ANT+ Head Unit [Tacx PDF](http://tacx.com/support/manuals/trainers/TacxVortexT1960_B.pdf)
+T1960 | Bundle | EC, 50 | 2008 | ***Vortex*** bundle | T1961 brake and (legacy) ANT+ headunit [Tacx PDF](http://tacx.com/support/manuals/trainers/TacxVortexT1960_B.pdf)
 T1961 | Brake | EC, 50 | | ***Vortex*** brake | 230V 50/(60) Hz Magnetic Brake (NO 110V but 230/60 Hz)
-T1970 | Bundle | MB, 50 |  ? | ***Cosmos*** | T1941 Motorbrake, T1972 stand alone head unit
-T1975 | Bundle | MB, 60 | | ***Cosmos*** | T1946 Motorbrake, T1972 stand alone head unit (US) 
-T1972 | Unit | | | ***Cosmos*** computer | Cosmos stand alone head unit
-T1980 | Bundle | MB | 2008 | ***Bushido*** | Brake with stand alone head unit<br/>No power required, ANT+<br/>[PDF 1](https://tacx.com/wp-content/themes/tacx/spareparts/T1980_Bushido_Tech_Info_1207.pdf), [PDF 2](http://tacx.com/support/manuals/oldtrainers/T1980.25_Tacx%20Bushido_Assembly.pdf)
+T1970 | Bundle | MB, 50 |  ? | ***Cosmos*** | T1941 Motorbrake, T1972 stand alone headunit
+T1975 | Bundle | MB, 60 | | ***Cosmos*** | T1946 Motorbrake, T1972 stand alone headunit (US) 
+T1972 | Unit | | | ***Cosmos*** computer | Cosmos stand alone headunit
+T1980 | Bundle | MB | 2008 | ***Bushido*** | Brake with stand alone headunit<br/>No power required, ANT+<br/>[PDF 1](https://tacx.com/wp-content/themes/tacx/spareparts/T1980_Bushido_Tech_Info_1207.pdf), [PDF 2](http://tacx.com/support/manuals/oldtrainers/T1980.25_Tacx%20Bushido_Assembly.pdf)
 T1981 | Brake | | | ***Bushido*** |
-T1982 | Unit | | | ***Bushido***  computer | Dark Grey stand alone head unit, ANT+ wireless
+T1982 | Unit | | | ***Bushido***  computer | Dark Grey stand alone headunit, ANT+ wireless
 
 Vortex max power 950W (60 kph)
 
@@ -168,10 +168,10 @@ Power and incline Limits for Genius trainers are 2000W and 20%
 
 Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
 --------------|-----|------|------|-------------|-----------
-T2162 | | | | (green) i-vortex head unit?	 | green sides, ANT+ wireless
+T2162 | | | | (green) i-vortex headunit?	 | green sides, ANT+ wireless
 T2170 | | | | ***i-Vortex*** | 
 T2171 | | | | | i-Vortex resistance unit 110/230 Volt
-T2172 | | | | ***i-Vortex*** head unit | white/gray with blue sides, ANT+ wireless
+T2172 | | | | ***i-Vortex*** headunit | white/gray with blue sides, ANT+ wireless
 T2179 | | | | | Skyliner, vortex, i-vortex, Flow ...
 T2180 | | | | ***Vortex*** Smart | 
 T2181 | | | | | Vortex Smart resistance unit
@@ -192,13 +192,13 @@ T2250  | EC, 60Hz  | | 2012  | ***i-Flow*** (60 Hz US)  |
 
 Power and incline Limits for Flow trainers are 800W (60 kph) and 6% 
 
-# A closer look at the T1902 and T1942 head units
+# A closer look at the T1902 and T1942 headunits
 
-The CPU in the "solid" head units are a ezusb an2131s from Cypress that is fairly flexible (see [AN2131](http://www.cypress.com/file/101046/download)).
+The CPU in the "solid" headunits are a ezusb an2131s from Cypress that is fairly flexible (see [AN2131](http://www.cypress.com/file/101046/download)).
 
 ## Firmware loading
 
-The head units do not have a non volatile memory except the eeprom, which contains the initial USB descriptor and the individual device ID. So, the firmware has to be loaded after every power up (under linux i.e. with the fxload tool).
+The headunits do not have a non volatile memory except the eeprom, which contains the initial USB descriptor and the individual device ID. So, the firmware has to be loaded after every power up (under linux i.e. with the fxload tool).
 
 Tacx always says, that the solid-green will work only on 32bit systems. To clarify this: 
 
@@ -215,11 +215,11 @@ Steering: The game-port protocol. See wikipedia THere is a NE585 (4x NE555) time
 
 ## Controlling the resistance
 
-The eddy-current (magnetic) brakes have 6 permanent magnets (newer brakes have 8 magnets) and the same numer of (head unit controlled) electro-magnets. With the electro-magnets switched off, the only magnetic force comes from the permanent magnets. 
+The eddy-current (magnetic) brakes have 6 permanent magnets (newer brakes have 8 magnets) and the same numer of (headunit controlled) electro-magnets. With the electro-magnets switched off, the only magnetic force comes from the permanent magnets. 
 
 What happens if the electro magnets are switched on, depends on the timing of the switching. The source of the magnetic field is your powerline sinus voltage. On one half of the sinus period, the electro magnetic field reduces (compensates) the field of the permanent magnets and in the other half of the period the electro magnetic field increases the permanent magnetic field.
 
-The head unit switchs the electro magnets on and off, synchronized to the powerline phase to increase or decrease the permant magnetic field. The length of the pulse depends on the selected resistance. 
+The headunit switchs the electro magnets on and off, synchronized to the powerline phase to increase or decrease the permant magnetic field. The length of the pulse depends on the selected resistance. 
 
 It's is a little like a RPC (reverse phase control) device synced with your powerline frequency.
 NOTE: Literature recommends "phase angle control" for inductive loads, but as far as I understood the brake control, TACX uses RPC. TODO: Have to verify this!
@@ -261,7 +261,7 @@ NOTE: Literature recommends "phase angle control" for inductive loads, but as fa
 ; PINSC.1 connected to Tx0 (only on "solid blue" T1942)
 ; PINSC.0 connected to Rx0 (only on "solid blue" T1942) (see note 1)
 ;
-; Note 1: on the "solid blue" head unit the "blue" wire is connected to the PINSC.2 and PINSC.0!
+; Note 1: on the "solid blue" headunit the "blue" wire is connected to the PINSC.2 and PINSC.0!
 ;
 </pre>
 
@@ -280,44 +280,49 @@ Pin C#  | dir |          |Dev |   function
 
 <pre>
 
-; head unit backside socket
+; =======================================
+; headunit backside socket
+; =======================================
 ;
 ;      __|^^^|__
 ;    _|         |_
-;    |           |  cable  |  connect to PINC# (H/L: signal default when port is 'IN')
+;    |           |  cable  |  connect to AN2131 PINC# (H/L: signal default when port is 'IN')
 ;    |           |  wire   |       solid-blue         solid-green
 ;    |6 5 4 3 2 1|  ------------------------------------------------
-;     | | | | | |__ white  |          4  (H)            4  (H)  (3.3V TTL)
-;     | | | | |____ black  |         --- (L)           --- (L)  (mass?)
-;     | | | |______ red    |          1  (L)            7  (L)
+;     | | | | | |__ white  |          4  (H)            4  (H)  (3.3V TTL - used as TTL IN for CAD)
+;     | | | | |____ black  |         --- (L)           --- (L)  (GND, mass?)
+;     | | | |______ red    |          1  (L)            7  (L)  (3.3V TTL - used as TTL OUT for PWM,Serial-TX)
 ;     | | |________ green  |          3  (L)            3  (L)  (sinus (AC) ~15V internally converted to 0V/~5V)
-;     | |__________ yellow |             --- V_Brake ---   (Voltage/Power from brake 15-18V (T1601) or 5.8V (T1942))
-;     |____________ blue   |     0 and 2 (H)            2  (H)  (3.3v TTL?)
+;     | |__________ yellow |         ---               --- (Voltage/Power from brake 15-18V (T1601) or 5.8V (T1942))
+;     |____________ blue   |     0 and 2 (H)            2  (H)  (3.3v TTL? - used as TTL IN for Wheel, Serial-RX)
 ;
-; Yellow wire: I haven measured the voltage under load. Probably you can power a stand alone head unit with
-;              it - it is not used if you have a host powered head unit
+; Yellow wire: I haven measured the voltage under load. Probably you can power a stand alone headunit with
+;              it - it is not used if you have a host-powered headunit
 ;
 ; One can see, that on both devices the important wires are connected to a pin
 ; at the CPU. Unfortunately the serial communication function of the motorbrake
-; is not connected to the serial0-Tx/Rx pins in the 'solid-green' head units.
+; is not connected to the serial0-Tx/Rx pins in the 'solid-green' headunits.
 ; The only way to control the motorbrake with the solid-green is to emulate
 ; a serial signal by decoding the raw signal on PINC.2 (INT0) for Rx and 
 ; by "bitbanging" the data on PINC.7 for Tx, which is time critical and more 
 ; expensive - but possible.
-
-
-#      __|^^^|__
-#    _|         |_  original|
-#    |           |  cable   | T1941: motor brake               (T1901 eddy current brake)
-#    |           |  color   |
-#    |6 5 4 3 2 1|  ----------------------------------------------------------------------------
-#     | | | | | |__ white   | T1941: not used                   (T1901: CAD sensor)
-#     | | | | |____ black   | T1941  GND                        (T1901: also GND)
-#     | | | |______ red     | T1941: Brake-Rx, Host-Tx (3.3V !) (T1901: magnetic field 'PWM' switch)
-#     | | |________ green   | T1941: not used                   (T1901: powerline sinus +/- 20V)
-#     | |__________ yellow  | T1941: ~6V                        (T1901: >12V) (maybe to power stand-alone head units?)
-#     |____________ blue    | T1941: Brake-Tx, Host-Rx (3.3v !) (T1901: wheel signal)
-#
+;
+; =======================================
+; Brake backside socket
+; =======================================
+; 
+;      __|^^^|__
+;    _|         |_  original|
+;    |           |  cable   | T1941: motor brake                (T1901 eddy current brake)
+;    |           |  color   |
+;    |6 5 4 3 2 1|  ----------------------------------------------------------------------------
+;     | | | | | |__ white   | T1941: not used                   (T1901: CAD sensor - TTL OUT)
+;     | | | | |____ black   | T1941  GND                        (T1901: also GND)
+;     | | | |______ red     | T1941: Brake-Rx, Host-Tx (3.3V !) (T1901: magnetic field 'PWM' switch - TTL IN)
+;     | | |________ green   | T1941: not used                   (T1901: powerline sinus +/- 20V - analog OUT)
+;     | |__________ yellow  | T1941: ~6V                        (T1901: >12V analog OUT ) (maybe to power stand-alone headunits? )
+;     |____________ blue    | T1941: Brake-Tx, Host-Rx (3.3v !) (T1901: wheel signal, TTL OUT)
+;
 </pre>
 
 
@@ -325,23 +330,23 @@ Pin C#  | dir |          |Dev |   function
 
 The TACX USB vendor ID is 0x3561. 
 
-The blue-ring head unit has ID "3561:1932" and the green-ring has "3561:1904".
-I own a blue-ring and green-ring head unit and a both are all-in-one units, that can handle both brakes (the eddy-current-brake T1902 and the motorbrake T1940) Note: the newer 'blue ring' and 'green ring' head units can not driver the old T1601 eddy current brake sold with the Basic, Excel and Grand Excel. 
+The blue-ring headunit has ID "3561:1932" and the green-ring has "3561:1904".
+I own a blue-ring and green-ring headunit and a both are all-in-one units, that can handle both brakes (the eddy-current-brake T1902 and the motorbrake T1940) Note: the newer 'blue ring' and 'green ring' headunits can not driver the old T1601 eddy current brake sold with the Basic, Excel and Grand Excel. 
 
 Device |   USB Id  | Notes
 -------|-----------|-----
-T1902  | 3561:1902 | Old "solid green" IMagic head unit (with or without loaded firmware)
-T1904  | 3561:1904 | New "white green" IMagic head unit (white body with green or (sometimes) white ring - firmware inside)
-T1932  | 3561:1932 | New "white blue" VR head unit (white body with blue ring - firmware inside
-T1942 V1| 3561:e6be | Old "solid blue" Fortius head unit (without firmware loaded)
-T1942 V2| 3561:1942 | Old "solid blue" Fortius head unit (with firmware loaded)
+T1902  | 3561:1902 | Old "solid green" IMagic headunit (with or without loaded firmware)
+T1904  | 3561:1904 | New "white green" IMagic headunit (white body with green or (sometimes) white ring - firmware inside)
+T1932  | 3561:1932 | New "white blue" VR headunit (white body with blue ring - firmware inside
+T1942 V1| 3561:e6be | Old "solid blue" Fortius headunit (without firmware loaded)
+T1942 V2| 3561:1942 | Old "solid blue" Fortius headunit (with firmware loaded)
 
 You can load the firmware of the "solid blue" device (FortiusSWPID1942Renum.hex) also to the solid green/yellow/white.
-The solid green head unit 'magically' converts to a 'solid blue' one. This works at least on the devices I own.
+The solid green headunit 'magically' converts to a 'solid blue' one. This works at least on the devices I own.
 
 BUT: You have to control the brake different, because the PCB layout between the CPU (PortC) and the serial cable is a little different. The green unit uses PINC.7 to controll the magnetic field, whereas the blue unit uses the serial interface on PINC.0 / PINC.1.
 
-ATTENTION: maybe the powerline signal from the magnetic brake has 16v voltage level (no 3.3TTL). Mabye the blue head unit cannot handle this (but mine is still alive). I have not checked the wireing on the PCB.
+ATTENTION: maybe the powerline signal from the magnetic brake has 16v voltage level (no 3.3TTL). Mabye the blue headunit cannot handle this (but mine is still alive). I have not checked the wireing on the PCB.
 
 On linux:
 <pre>
@@ -408,7 +413,7 @@ Byte<br/>&#8470;| Description  | Notes
 19 | Serial Low | YOUR individual Device-ID (low)
 20 | Firmware-Version |  0x1c new, 0x1a old
 
-Bytes 17-19: matchs YOUR sticker on head unit backside
+Bytes 17-19: matchs YOUR sticker on headunit backside
 
 <pre>
 // Legacy:
@@ -441,9 +446,9 @@ struct frameCommandImagic {
 All outbound messages are motorbrake command messages, that are just handled as described above. 
 After adding a checksum, marshalling and framing, they are directly sent to the serial.
 
-For inbound messages, the first 24 bytes are from the head unit. The second 24 bytes are unmarshalled answers from the motorbrake. Note: Normal answers have 23 bytes plus 2 bytes checksum. So the last byte is the first byte of the checksum. The second checksum byte is discarded inside the head unit. 
+For inbound messages, the first 24 bytes are from the headunit. The second 24 bytes are unmarshalled answers from the motorbrake. Note: Normal answers have 23 bytes plus 2 bytes checksum. So the last byte is the first byte of the checksum. The second checksum byte is discarded inside the headunit. 
 
-The CAD-information is copied from the motorbrake data block to the head unit data block
+The CAD-information is copied from the motorbrake data block to the headunit data block
 
 <pre>
 struct frame {
@@ -457,9 +462,9 @@ struct frame {
 };
 </pre>
 
-### Head unit Inbound (Bytes 0..23)
+### headunit Inbound (Bytes 0..23)
 
-The first 24 bytes of every inbound message contains data from the head unit. 
+The first 24 bytes of every inbound message contains data from the headunit. 
 
 <pre>
 struct frameHeadUnit {
@@ -467,10 +472,12 @@ struct frameHeadUnit {
     uint16_t    fixed1;             //  2...3   0x0000 (T1904 has 0x0005)
     uint16_t    fixed2;             //  4...5   0x0108 (little endian) - other firmwares sometimes 0x0104, (T1904: 0x0001)
     uint16_t    fixed3;             //  6...7   0x0000
-    uint8_t     year_production;    //  8       production year of YOUR head unit  (see sticker on backside: first value - maybe after product#)
+    uint8_t     year_production;    //  8       production year of YOUR headunit  (see sticker on backside: first value 
+    - maybe after product#)
     uint8_t     unused1;            //  9       random artefact from uncleared IN2BUF?
     uint8_t     unused2;            // 10       random artefact from uncleared IN2BUF?
-    uint16_t    heartRate;          // 11..12   in BPM - T1942: MSB always zero
+    uint8_t     unused3;            // 11       random artefact from uncleared IN2BUF?
+    uint8_t     heartRate;          // 12       heartrate in BPM 
     uint8_t     buttons;            // 13
     //uint8_t     rxErrorCode;      // 14       0xfb= RX-Checksum Error, 0xfe=RX-bufferoverrun [in data frame from Motorbrake]
     uint8_t     unused3:1;          // 14.0     zero
@@ -532,15 +539,29 @@ struct frameHeader {
 
 struct frameBrakeLong {
     struct frameHeader header;      // 24..27
+
     uint32_t    distance;           // 28..31  total distance
     uint16_t    speed;              // 32..33  wheel speed in kmh ~= speed / 290
+
     uint16_t    unknown34_35;       // 34..35  increases if you accelerate, bit 0..2 always zero
     uint16_t    unknown36_37;       // 36..37  Avg. power? Changes similar to 38..39 on T1904
+    uint16_t    currentPower;       // 38..39
 
-    // ERGO:  LOAD = 128 * Watts / 10         => Watts  = 10 * LOAD / 128
-    // SLOPE: LOAD = 128 * 10 * slope% + 512  => Slope% = (LOAD - 512) / 128 / 10
-    uint16_t    currentLoad;        // 38..39
-    uint16_t    targetLoad;         // 40..41
+    // Off:       set to zero
+    //
+    // Ergo:      load = f_power(power)     
+    //            power = [0..1000]
+    //            with f_power ~= targetpower(Watt) * 13
+    // 
+    // Slope:     load = f_resistance(slope,Ds) 
+    //            slope = [-5..20], Ds = -0.4 or Ds = 0 ??
+    //            with f_resistance ~= (slope(%) + Ds) * (10*5*13)
+    // 
+    // Calibrate: load = f_speed(speed)     
+    //            speed = [0..20++] (be careful!!) 
+    //            with f_speed ~= speed(kph) * 290
+
+    uint16_t    targetLoad;         // 40..41 - bounced value of selectedLoad?
     uint8_t     events;             // 42  - 0x01 pedal-sensor event, 0x04 brake-stops event
     uint8_t     unknown43;          // 43
     uint8_t     cadence;            // 44 in RPM
@@ -583,25 +604,28 @@ struct eeprom {
 
 </pre>
 
-## Difference of USB 12/64 Bytes protocol (head units T1904, T1932)
+## Difference of USB 12/64 Bytes protocol (headunits T1904, T1932)
 
 The T1904 and T1932 can handle both cable based brake types: magnetic brakes and the motor brakes (but for some reason not the old T1601 magnetic brake). 
-Once, the protocol was developed to handle the Fortius motor brake via a serial communication the head units emulates the data frame of the serial communication, when the head unit is connected to a magnetic (eddy current) brake. Beside the case color (light blue, light lemon green) and the different USB id (3561:1904 and 3561:1932), there is (as far as I know) NO difference between T1904 and T1932 head units. 
+Once, the protocol was developed to handle the Fortius motor brake via a serial communication the headunits emulates the data frame of the serial communication, when the headunit is connected to a magnetic (eddy current) brake. Beside the case color (light blue, light lemon green) and the different USB id (3561:1904 and 3561:1932), there is (as far as I know) NO difference between T1904 and T1932 headunits. 
 
-If the head unit is not connected to a magnetic brake, or the brake is not powered, the head unit sends 24 byte frames. When connected to a (powered) magnetic brakes, every received frame is 64 bytes long. So, even if you do not send any commands to the head unit, the head units sends 64 byte frames.  
+The newer headunits do not longer use a AN2141 (EZ-USB) processor. Instead, they use an NXP LPC2141 (FBD64) with 32 kB Flash, 8 kb RAM and 2 kB USB RAM [Link](https://www.nxp.com/docs/en/data-sheet/LPC2141_42_44_46_48.pdf).  
+![pcbT1932.jpeg](PCB of T1932)
+
+If the headunit is not connected to a magnetic brake, or the brake is not powered, the headunit sends 24 byte frames. When connected to a (powered) magnetic brakes, every received frame is 64 bytes long. So, even if you do not send any commands to the headunit, the headunits sends 64 byte frames.  
 
 When sending 64 bytes, the checksum byte # 47 has a static value of 0x55. Byte #48 has static value 0x64. Bytes 49..63 are zeros.
 
-If there is no steering connected the head units sends a little higher default value (0x0a0d = 2573). When connected the steering values typically are between 0x300 (full right) and 0x500 (full left). Byte #46 changes to a fixed value of 0x02 after sending ANY data to the head unit. So this value do not longer 'bounces' the 'mode' value of a run command. 
+If there is no steering connected the headunits sends a little higher default value (0x0a0d = 2573). When connected the steering values typically are between 0x300 (full right) and 0x500 (full left). Byte #46 changes to a fixed value of 0x02 after sending ANY data to the headunit. So this value do not longer 'bounces' the 'mode' value of a run command. 
 
 Bytes #40, 41 is the 'bounced' value of the 'load' value of a run command. 
 Idling, bytes #36,37 and bytes #38,39 are 0x040f.
 
 <br/>
 
-# Serial Communication between head unit and Fortius brakes
+# Serial Communication between headunit and Fortius brakes
 
-The communication between the head unit and the Fortius motorbrake is a serial 3.3V 'TTL' signal (not RS232) with 19200 baud and 8N1 coding. 
+The communication between the headunit and the Fortius motorbrake is a serial 3.3V 'TTL' signal (not RS232) with 19200 baud and 8N1 coding. 
 Note: the used timer on the EZ-USB can only generate a 18750 baud signal.
 
 ## Data frame
@@ -621,7 +645,7 @@ Note: the used timer on the EZ-USB can only generate a 18750 baud signal.
 #
 # part1: Header 03=respose, 0xc size of paket (here 12 bytes of part2,part3,part4)
 # part2: Firmware version, little endian, here "0.0.9.65"
-# part3: Serial of YOUR motorbrake (not the head unit), little endian, here 0x1877c4ba = 41.05.02330
+# part3: Serial of YOUR motorbrake (not the headunit), little endian, here 0x1877c4ba = 41.05.02330
 #        =>  41 (brake type=1941) 05 (year) 02330 (MY motorbrake serial)
 # part4: unknown additional version
 #
@@ -751,7 +775,7 @@ Note: the used timer on the EZ-USB can only generate a 18750 baud signal.
 
 ## Marshalling and Checksum 
 
-Before transfering the data to the Fortius brake, the head unit marshalls the data frame and adds a checksum. 
+Before transfering the data to the Fortius brake, the headunit marshalls the data frame and adds a checksum. 
 
 Every frame starts with 0x01 and ends with 0x17.
 
@@ -815,7 +839,7 @@ def checksum(buffer):
 
 ## Build your own controller
 
-If you have a motor brake, you can build your own controlling device instead of using a Tacx head unit.
+If you have a motor brake, you can build your own controlling device instead of using a Tacx headunit.
 
 **It is HIGHLY recommend to use 3.3V TTL logic, because the brake is very probably not 5V tolerant**
 
@@ -891,7 +915,7 @@ Bushido Brake       | 0x51  | 60 = 0x3c | 0x1000 = 4096 | 8 Hz | [pyBushido](htt
 Bushido Display     | 0x52  | 60 = 0x3c | 0x1000 = 4096 | 8 Hz | hosts sends 4E #ch# AC commands
 Genius Brake        | 0x53  | 60 = 0x3c | 0x1000 = 4096 | 8 Hz | 
 Blacktrack Steering | 0x54  | 60 = 0x3c | 0x0800 = 2048 | 16 Hz | Steering T2420. Probably also NEO track T2430. Slave => Master: Keep alive ?  [01 00 00 00 00 00 00 00] ? steering 
-Cursor Control      | 0x55  | 60 = 0x3c | 0x1000 = 4096 | 8 Hz| The small blue round (Bushido head unit) controller  
+Cursor Control      | 0x55  | 60 = 0x3c | 0x1000 = 4096 | 8 Hz| The small blue round (Bushido headunit) controller  
 Flux Brake          | 0x56  | 66 = 0x42 | 0x2000 = 8192 | 4 Hz | TTS4 knows this device, but maybe it was never released (with legacy ANT protocol) Keepalive / Control messages from host to brake: host sends: 4E #ch# 10 00 00 aa 7e 00 00 00
 Flow Brake          | 0x5f  | 66 = 0x42 | 0x2000 = 8192 | 4 Hz | Same as Flux Brake: see above 
 
