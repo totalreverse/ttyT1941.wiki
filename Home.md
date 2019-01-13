@@ -265,16 +265,16 @@ NOTE: Literature recommends "phase angle control" for inductive loads, but as fa
 ;
 </pre>
 
-Pin C#  | dir |          |Dev |   function
+Pin# Port C | dir |          |Dev |   function
 --------|-----|----------|----|----------------------------------------------------
- PINC.0 | IN  |  Serial0 | B  |    Rx Alt-Function (OUT) - for T1941  motorbrake communication
- PINC.1 | OUT |  Serial0 | B  |    Tx Alt-Function - for T1941 motorbrake communication<br/>Can be "missused" as magnetic field PAC/PWM/RPC when used with T1601/T1901 eddy current brake
- PINC.2 | IN  |  INT0    | B/G|    Wheel-Sensor (only when powered) for T1901-EddyCurrent-Brake (T1902: Rx)
- PINC.3 | IN  |  INT1    | B/G|    Power-Line-Frequency zero crossing (only when T1601/T1901 is powered) 
- PINC.4 | IN  |  T0      | B/G|    CAD on T1901 brake, works also with unpowered T1601/T1901 (detected by sampling)
- PINC.5 | IN  |  T1      | B/G|    HR  - works without brake connected (detected by sampling)
- PINC.6 | (IN)|          |    |    unused?
- PINC.7 | OUT |          |  G |    "PAC/PWM/RPC-controls" magnetic field of T1601/T1901 eddy current brake.<br/>Can be "missused" as TX when used with T1941 motorbrake
+ C.0 | IN  |  Serial0 | B  |    Rx Alt-Function (OUT) - for T1941  motorbrake communication
+ C.1 | OUT |  Serial0 | B  |    Tx Alt-Function - for T1941 motorbrake communication<br/>Can be "missused" as magnetic field PAC/PWM/RPC when used with T1601/T1901 eddy current brake
+ C.2 | IN  |  INT0    | B/G|    Wheel-Sensor (only when powered) for T1901-EddyCurrent-Brake (T1902: Rx)
+ C.3 | IN  |  INT1    | B/G|    Power-Line-Frequency zero crossing (only when T1601/T1901 is powered) 
+ C.4 | IN  |  T0      | B/G|    CAD on T1901 brake, works also with unpowered T1601/T1901 (detected by sampling)
+ C.5 | IN  |  T1      | B/G|    HR  - works without brake connected (detected by sampling)
+ C.6 | (IN)|          |    |    unused?
+ C.7 | OUT |          |  G |    "PAC/PWM/RPC-controls" magnetic field of T1601/T1901 eddy current brake.<br/>Can be "missused" as TX when used with T1941 motorbrake
 
 ( "B" is "blue" device, "G" is "green" device )
 
@@ -849,7 +849,7 @@ If you do not like to solder or crimp your own cable:
 
 From 'Makeblock' there is a cable with a RJ12/RJ25 (6p6c) socket on one side an Dupont sockets on the other side. Price is about 2$-3$ for a bundle with two cables. The Makeblock part no. is MB14230. They even use the same wire colors as the original cable. 
 
-The cable is only 20cm long, but with a full connected female-female 6p6c adapter,you can use the original cable in addition. 
+The cable is only 20cm long, but with a full connected (straight through) female-female 6p6c coupler (i.e. from "inLine" part no. 69999 EAN: 4043718012909 or from "Goobay" part no. 50592 EAN: 4040849505928), you can use the original cable in addition  
 
 Alternatively, you can also use a USB extension cable. 
 
