@@ -84,112 +84,103 @@ Note: There is a so called "PC Smart Upgrade (T2990)". This is a bundle with TTS
 
 Abbreviation | Description             
 ----------|-------------------------
-MB        | motor brake              
-EC        | eddy current (magnetic) 
-50        | 50 Hz / 230 V (Europe)   
-60        | 60 Hz / 110 V (US)       
+M         | motor brake              
+E         | eddy current (magnetic) 
+EU        | 50 Hz / 230 V (Europe)   
+US        | 60 Hz / 110 V (US)       
 HU        | headunit 
 RJ12      | RJ12 cable 
+CAD       | socket for Cadence
 ANT       | legacy ANT+
 ANTFEC    | ANT FE-C controlled
 Acc       | Accessory
 
 First some notes about 32 and 64 bit compatibility of some of the PC products: The (non wireless) PC headunits are plain vanilla USB (1.1) and they work with 32 bit and 64 bit. The problem with the older headunits is, that TACX do not support a firmware loader for the older firmware and the newer TTS software does not support the older communication protocol of the T1902 firmware. 
 
-Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
+Tacx<br/>&#8470;| Product | Type | Year | Description | Additional Information
 --------------|-----|------|------|-------------|-----------
-T1601  | Brake  | EC, 50    | 199x | Cycleforce ***Excel***/***Basic*** brake | similar, but not identical to Flow brake i.e. New T1904 and T1932 can not drive the old T1601
-T1620  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Excel*** | Bundle with T1601 brake and T1642 headunit 
-T1640  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Grand Excel*** | Bundle with T1601 brake and T1642 headunit | also contains a so called 'grand excel USB interface' ?
-T1642  | Unit   | HU, EC, 50 | 1995 ? | Cycleforce ***Excel*** | stand-alone headunit (has parallel port to connect PC or Printer)
-T1652  | Unit   | HU, EC, 50  | 1995 ? | Cycleforce ***Basic*** | stand-alone headunit 
-T1670  | Bundle | EC, 50 | 1995 ? | Cycleforce ***Basic*** | bundle with T1601 brake and T1652 stand-alone headunit
-T1680  | Bundle | EC, 50 |    |   ***Flow*** | bundle with magnetic T1901 brake, T1682 headunit and T1690 skyliner
-T1682  | Unit   | HU, EC, 50/60 |    | orange ***Flow*** | stand-alone headunit
-T1684  | Bundle | EC, 60 |    | ***Flow*** | bundle with T1911 brake (US) with T1682 headunit and T1690 skyliner
-T1690  | Acc    |        |    | front wheel skyliner
-
-<br/>
-
+T1601  | Cycleforce ***Excel***/***Basic*** brake  | E, EU    | 199x   | electro-magnetic brake, RJ12, CAD | similar, but not identical to Flow brake i.e. PC-headunit T1904 and T1932 can not drive legacy T1601
+T1620  | Cycleforce ***Excel*** bundle             | E, EU    | 1995 ? | T1601 brake, T1642 headunit |
+T1640  | Cycleforce ***Grand Excel*** bundle       | E, EU    | 1995 ? | T1601 brake, T1642 headunit | also contains a so called 'grand excel USB interface' ?
+T1642  | Cycleforce ***Excel*** stand-alone unit   | E, EU    | 1995 ? | stand-alone headunit        | has parallel port to connect PC or Printer
+T1652  | Cycleforce ***Basic*** stand-alone unit   | E, EU    | 1995 ? | stand-alone headunit        |
+T1670  | Cycleforce ***Basic*** bundle             | E, EU    | 1995 ? | T1601 brake, T1652 headunit |
+T1680  | ***Flow*** bundle                         | E, EU    |        | T1901 brake, T1682 headunit, T1690 skyliner |
+T1682  | ***Flow*** stand-alone unit (orange)      | E, EU/US |        | stand-alone headunit |
+T1684  | ***Flow*** bundle                         | E, US    |        | T1911 brake (US), T1682 headunit, T1690 skyliner |
+T1690  | front wheel skyliner                      | Acc      |        |  |
+ | | | | | 
+Tacx<br/>&#8470;| Product | Type | Year | Description | Additional Information
+ | | | | | 
+T1900  | ***i-Magic*** bundle                      | E, EU    |        | T1901 brake, T1902 PC-headunit, TTS3 software | [PDF](https://tacx.com/support/manuals/oldtrainers/T190025_iMagic_trainer_2008.pdf)
+T1901  | ***Flow***, ***i-Magic*** brake           | E, EU    |        | new electro-magnetic brake, RJ12, CAD | controllable with T1902, T1904, T932 (1942 headunit with special firmware)
+T1902  | ***i-Magic*** *solid green* PC-headunit   | E/(M), EU/US| ?   | USB PC-headunit, RJ12 and steering connector | Needs firmware after every power up. Compatible to brakes T1601, T1901, T1911 (T1941, T1946 motorbrakes with special firmware)
+T1904  | *green ring* PC-headunit                  | E/M, EU/US  | ?   | USB PC-headunit, RJ12 and steering connector | built-in firmware. Can drive brakes T1901, T1911, T1941, T1946. ***NOT*** compatible with T1601 brake
+T1905  | steering frame                            | Acc      |        | Mini-DIN, Connects to for T1901, T1904, T1935, T1942 headunits | potentiometer inside - like old game-port analog joystick
+T1911  | ***Flow***, ***i-Magic*** brake  (US)     | E, US    |        | for 110V power | controllable with T1902, T1904, T932 (1942 headunit with special firmware)
+T1912  | ***Flow***, ***i-Magic*** bundle (US)     | E, US    |        | T1911 brake, T1902 headunit, TTS3 software | [PDF](https://tacx.com/support/manuals/oldtrainers/T190025_iMagic_trainer_2008.pdf)
+T1915  | ***i-Magic*** upgrade Kit                 | E/(M), EU/US |    | T1902 headunit, simple Software | no TTS software??
+T1925  | ***Fortius*** upgrade kit                 | E/M, EU/US   |    | T1932 *Blue Ring* PC-headunit, Software | TTS4 Basic??
+T1930  | ***Fortius*** Multiplayer bundle          | M, EU    |        | T1941 brake, T1932 PC-headunit, T1905 steering, Software |  [PDF](https://tacx.com/wp-content/themes/tacx/spareparts/T1930_Fortius_Multiplayer_Tech_Info_2009_w.pdf)
+T1932  | *blue ring* PC-headunit                   | E/M, EU/US |      | USB PC-headunit, RJ12 and steering connector | built-in firmware. Can drive brakes T1901, T1911, T1941, T1946. ***NOT*** compatible with T1601 brake
+T1935  | ***Fortius*** Multiplayer bundle          | M, US    |        | T1946 brake, T1932 headunit, T1905 steering, Software |
+T1940  | ***Fortius*** bundle                      | M, EU    |        | T1941 breke, T1932 headunit | ***no*** steering frame, ***no*** one year multiplayer license
+T1941  | ***Fortius*** brake                       | M, EU    |        | motorbrake, powerback with RJ12, CAD | 19200, 8N1 3.3V TTL communication 
+T1949.50|***Fortius*** power unit                  | M, EU    |        | just the powerback for T1941 |
+T1942  | ***Fortius*** *solid blue* PC-headunit    | (E)/M, EU/US |    | USB PC-headunit, RJ12 and steering connector | Needs firmware after every power up. For motorbrakes T1941, T1946. (T1601, T1901, T1911 with special firmware)
+T1945  | ***Fortius*** bundle (US)                 | M, US    |        | T1946 brake, T1932 headunit | ***no*** steering frame, ***no*** one year multiplayer license
+T1946  | ***Fortius*** brake (US)                  | M, US    |        | motorbrake, powerback with RJ12, CAD | 19200, 8N1 3.3V TTL communication 
+T1949.50|***Fortius*** power unit                  | M, US    |        | just the powerback for T1946 |
+ | | | | | 
+***Tacx<br/>&#8470;***| ***Product*** | ***Type*** | ***Year*** | ***Description*** | ***Additional Information***
+ | | | | | 
+T1960  | ***Vortex*** bundle                       | E, EU    | 2008   | T1961 brake, (legacy) headunit | [Tacx PDF](http://tacx.com/support/manuals/trainers/TacxVortexT1960_B.pdf)
+T1961  | ***Vortex*** brake                        | E, EU    |        | wireless legacy-ANT+ controlled 230V 50/(60) Hz magnetic brake | 8 Neo magnets, 8 electro-magnets, max power 950W (60 kph)
+T1970  | ***Cosmos*** bundle                       | M, EU    |  ?     | T1941 Motorbrake, T1972 stand-alone headunit | upgradable with every PC-headunit for T1941/T1946 brakes
+T1975  | ***Cosmos*** bundle (US)                  | M, US    |        | T1946 Motorbrake (US), T1972 stand-alone headunit | upgradable with every PC-headunit for T1941/T1946 brakes
+T1972  | ***Cosmos*** Computer standa-alone unit   |          |        | stand-alone headunit for motorbrakes, RJ12 | 
+T1980  | ***Bushido*** bundle                      | M        | 2008   | T1981 brake, T1982 stand-alone headunit | <br/>No main power required, legacy-ANT+<br/>[PDF 1](https://tacx.com/wp-content/themes/tacx/spareparts/T1980_Bushido_Tech_Info_1207.pdf), [PDF 2](http://tacx.com/support/manuals/oldtrainers/T1980.25_Tacx%20Bushido_Assembly.pdf)
+T1981  | ***Bushido*** brake                       | M        |        | wireless legacy-ANT+ controlled motorbrake | <br/>No main power required<br/>, controllable via ANT+ (PC/TTS4, Tacx Cycling App, T1982 stand-alone unit)
+T1982  | ***Bushido*** Computer stand-alone unit   |          |        | Dark Grey stand-alone headunit, legacy-ANT+ | TTS4 PC-software can talk to T1982, T1982 can talk to T1981 
+ | | | | | 
+***Tacx<br/>&#8470;***| ***Product*** | ***Type*** | ***Year*** | ***Description*** | ***Additional Information***
+ | | | | | 
+T2000 | ***i-Genius*** Multiplayer bundle          | M        | 2012   | Brake, T2022 headunit, T2028 antenna, TTS4 software, T2420 steering, multiplayer license | 
+T2010 | ***i-Genius*** Multiplayer Smart bundle    | M        |        |  | probably later rebranded to Genius Smart (T2080), 
+T2020 | ***i-Genius*** bundle                      | M        |        | Brake, T2022 headunit, T2028 antenna, TTS4 software |
+T2022 | ***Genius*** remote                        | Acc      |        | legacy-ANT+ Controller 'blue ufo' handle bar with 5KHz EM heart-belt receiver | can control Bushido, Genius, Ironman 
+T2028 | ANT+ Antenna                               | Acc      |        | USB ANT+ receiver with antenna and a long USB cable | 
+T2050 | ***Ironman*** bundle                       | M        |        | Rebranded T2020 i-Genius ?  |
+T2060 | ***Ironman*** Smart bundle                 | M        |        | Rebranded T2080FC plus World Championship Kona DVD ? |
+T2080 | ***Genius*** Smart bundle                  | M        | 2015   | ANT+ FE-C and Bluetooth, controlled via App | new portable ANT+ FE-C (fitness equipment control)
+T2080FC| ***Genius*** Smart Full Connect bundle    | M        |        | ANT+ FE-C and Bluetooth, T2022 headunit, T2028 antenna, TTS4 software, 
+Notes |                                            |          |        | | Power and incline Limits for Genius trainers are 2000W and 20% 
+ | | | | | 
+***Tacx<br/>&#8470;***| ***Product*** | ***Type*** | ***Year*** | ***Description*** | ***Additional Information***
+ TODO | | | | | 
+T2162 | (green) i-vortex headunit? | | | 	 | green sides, ANT+ wireless
+T2170 | ***i-Vortex*** | | |  | 
+T2171 |  i-Vortex resistance unit 110/230 Volt | | | |
+T2172 | ***i-Vortex*** headunit | | |  | white/gray with blue sides, ANT+ wireless
+T2179 | Skyliner | | | | , vortex, i-vortex, Flow ...
+T2180 | ***Vortex*** Smart  | | | | 
+T2181 | Vortex Smart resistance unit | | | | 
+T2180FC|***Vortex*** Smart Full connect | | |  |
+ | | | | | 
 Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
---------------|-----|------|------|-------------|-----------
-T1900  | Bundle | EC, 50 | | ***i-Magic*** bundle | T1901 brake, headunit, TTS3 software [PDF](https://tacx.com/support/manuals/oldtrainers/T190025_iMagic_trainer_2008.pdf)
-T1901  | Brake  | EC, 50 |    | ***Flow***, ***i-Magic*** brake 
-T1902  | Unit   | EC/(MB), 50/60 | ?  | *solid green* headunit | Needs firmware after every power up. Compatible to brakes T1601, T1901, T1911 (and even to T1941, T1946 motor brake with special firmware)
-T1904  | Unit   | EC/MB, 50/60 | ?  | *green ring* headunit. | built-in firmware. Can drive brakes T1901, T1911, T1941, T1946. ***NOT*** compatible with T1601
-T1905  | Acc    |  |  | steering frame | for T1901, T1904, T1935, T1942 headunits
-T1911  | Brake  | EC, 60 |  | ***Flow***, ***i-Magic*** brake  (US version)
-T1912  | Bundle  | EC, 60 |  | ***i-Magic*** bundle 60Hz| T1911 brake, T1902 headunit, TTS3 software (US)
-T1915  | Upgrade Kit | EC/(MB), 50/60 | | ***i-Magic*** upgrade Kit | T1902 headunit and software
-T1925  | Upgrade Kit | EC/(MB), 50/60 | | ***Fortius*** upgrade kit |  T1932 *Blue Ring* headunit with software (TTS4 Basic?)
-T1930  | Bundle |  | | ***Fortius*** Multiplayer | T1941 (220V/50Hz),T1905 Steering Frame, Software, T1932 [PDF](https://tacx.com/wp-content/themes/tacx/spareparts/T1930_Fortius_Multiplayer_Tech_Info_2009_w.pdf)
-T1932 | Unit   | EC/(MB), 50/60 | | *blue ring* headunit
-T1935 | Bundle |  | | ***Fortius*** Multiplayer | T1946 (110V/60Hz), T1932 headunit, T1905 steering, Software, 
-T1940 | Bundle |  | | ***Fortius*** Bundle 220V/50Hz | T1941, T1932 (NO  steering frame, and NO one year multiplayer license)
-T1941 | Brake  |  | | ***Fortius*** Motorbrake   220V/50Hz
-T1949.50| Acc  |  | | ***Fortius*** power unit   220V/50Hz 
-T1942 | Unit   |  | | ***Fortius*** *solid blue* headunit
-T1945 | Bundle |  | | ***Fortius*** Bundle 110V/60Hz | T1946, T1932 (NO steering frame, and NO one year multiplayer license)
-T1946 | Brake  |  | | ***Fortius*** Motorbrake   110V/60Hz
-T1949.50| Acc  |  | | ***Fortius*** power unit   110V/60Hz 
-
-<br/>
-
+ TODO | | | | | 
+T2200 | ***Flow***                              | E, EU | 2011  | 
+T2210 | ***Flow*** (US)                         | E, US |  || 
+T2220 | ***Flow*** Multiplayer                  | E, EU | 2011  |  | 
+T2230 | ***Flow*** Multiplayer (US)             | E, US | 2011  |    | 
+T2240 | ***Flow*** Smart                        | E     | 2015 |  ANT+ FE-C and Bluetooth, controlled via App |
+T2240FC| ***Flow*** Smart Full connect          | E     | 2017 | ANT+ FE-C and Bluetooth plus T2022, T2028, TTS4 software |
+T2250 | ***i-Flow***                            | E, EU | 2012  | | 
+T2250 | ***i-Flow***                            | E, US | 2012  | | 
+ | | | | | 
 Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
---------------|-----|------|------|-------------|-----------
-T1960 | Bundle | EC, 50 | 2008 | ***Vortex*** bundle | T1961 brake and (legacy) ANT+ headunit [Tacx PDF](http://tacx.com/support/manuals/trainers/TacxVortexT1960_B.pdf)
-T1961 | Brake | EC, 50 | | ***Vortex*** brake | 230V 50/(60) Hz Magnetic Brake (NO 110V but 230/60 Hz)
-T1970 | Bundle | MB, 50 |  ? | ***Cosmos*** | T1941 Motorbrake, T1972 stand alone headunit
-T1975 | Bundle | MB, 60 | | ***Cosmos*** | T1946 Motorbrake, T1972 stand alone headunit (US) 
-T1972 | Unit | | | ***Cosmos*** computer | Cosmos stand alone headunit
-T1980 | Bundle | MB | 2008 | ***Bushido*** | Brake with stand alone headunit<br/>No power required, ANT+<br/>[PDF 1](https://tacx.com/wp-content/themes/tacx/spareparts/T1980_Bushido_Tech_Info_1207.pdf), [PDF 2](http://tacx.com/support/manuals/oldtrainers/T1980.25_Tacx%20Bushido_Assembly.pdf)
-T1981 | Brake | | | ***Bushido*** |
-T1982 | Unit | | | ***Bushido***  computer | Dark Grey stand alone headunit, ANT+ wireless
-
-Vortex max power 950W (60 kph)
-
-<br/>
-
-Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
-------|--------|---|------|-------------|-----------
-T2000 | Bundle | MB| 2012 | ***i-Genius*** Multiplayer | brake with T2022, T2028, TTS4 software, T2420 steering (blacktrack) and multiplayer license 
-T2010 | Bundle | MB|      | ***i-Genius*** Multiplayer smart | probably later rebranded to Genius Smart (T2080), 
-T2020 | Bundle | MB|      | ***i-Genius***  |  brake with T2022, T2028, TTS4 software
-T2022 | Acc    | MB|      | ANT+ Controller | Bushido, Genius/Ironman interface 'blue ufo' handle bar controller talking legacy ANT+ protocol
-T2028 | Acc    | MB|      | ANT+ Antenna | USB ANT+ receiver with antenna and a long USB cable 
-T2050 | Bundle | MB|      | ***Ironman*** | Rebranded T2020 i-Genius ?
-T2060 | Bundle | MB|      | ***Ironman*** smart | Rebranded T2080FC plus World Championship Kona DVD
-T2080 | Bundle | MB| 2015 | ***Genius*** Smart | ANT+ FE-C and Bluetooth, controlled via App
-T2080FC| Bundle| MB|      | ***Genius*** Smart Full Connect | ANT+ FE-C and Bluetooth plus T2022, T2028, TTS4 software
-
-Power and incline Limits for Genius trainers are 2000W and 20% 
-
-<br/>
-
-Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
---------------|-----|------|------|-------------|-----------
-T2162 | | | | (green) i-vortex headunit?	 | green sides, ANT+ wireless
-T2170 | | | | ***i-Vortex*** | 
-T2171 | | | | | i-Vortex resistance unit 110/230 Volt
-T2172 | | | | ***i-Vortex*** headunit | white/gray with blue sides, ANT+ wireless
-T2179 | | | | | Skyliner, vortex, i-vortex, Flow ...
-T2180 | | | | ***Vortex*** Smart | 
-T2181 | | | | | Vortex Smart resistance unit
-T2180FC | | | | ***Vortex*** Smart Full connect |
-
-<br/>
-
-Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
---------------|-----|------|------|-------------|-----------
-T2200  | EC, 50Hz | | 2011  | ***Flow***  | 
-T2210  | EC, 60Hz | | | ***Flow*** (60 Hz US) | 
-T2220  | EC, 50Hz| | 2011  | ***Flow*** Multiplayer | 
-T2230  | EC, 60Hz  | | 2011  | ***Flow*** Multiplayer (60 Hz US)  | 
-T2240  | EC | | 2015 | ***Flow*** Smart |  ANT+ FE-C and Bluetooth, controlled via App
-T2240FC| EC | | 2017 | ***Flow*** Smart Full connect | ANT+ FE-C and Bluetooth plus T2022, T2028, TTS4 software
-T2250  | EC, 50Hz | | 2012  | ***i-Flow*** | 
-T2250  | EC, 60Hz  | | 2012  | ***i-Flow*** (60 Hz US)  | 
-
+ | | | | | 
+T2420  | ***Blacktrack*** steering             | Acc     |      | wireless legacy-ANT+ steering frame | mountable with ...
 Power and incline Limits for Flow trainers are 800W (60 kph) and 6% 
 
 # A closer look at the T1902 and T1942 headunits
@@ -209,9 +200,11 @@ There is a little python script, that can do the thing without any native binari
 
 You can find the original firmwares on most of the Tacx DVD inside the driver directory. The T1942 firmware file is named *FortiusSWPID1942Renum.hex*. The original T1902 firmware is part of a the I-magic.sys file. You can cut it out of the File with a little helper tool (LINK). 
 
-## Steering unit
+## Steering frame T1905
 
-Steering: The game-port protocol. See wikipedia THere is a NE585 (4x NE555) timer inside.
+The steering frame connects via a Mini-DIN socket to the T1902, T1904, T1932, T1942 headunits. Only two wires are used. Inside the steering they connect to a 100 kohm potentiomert.
+T1902 and T1942 head units measure the resistance *the game-port style* [(See wikipedia)](https://en.wikipedia.org/wiki/555_timer_IC#Joystick_and_game_paddles). There is a NE585 (4x NE555) timer inside.
+
 
 ## Controlling the resistance
 
@@ -843,7 +836,7 @@ If you have a motor brake, you can build your own controlling device instead of 
 
 **It is HIGHLY recommend to use 3.3V TTL logic, because the brake is very probably not 5V tolerant**
 
-I tried it with a (standalone) Raspi W Zero and with a 1$ CH341 budget USB2TTL device.
+I tried it with a (standalone) Raspi W Zero and with a 1$ CH341 budget USB2TTL device. I should also work with FTDI RS232R or CP2102 bases adapters, as long as they have 3.3V signal level.
 
 If you do not like to solder or crimp your own cable: 
 
@@ -885,17 +878,25 @@ On Raspi GND is Pin 6, Tx is Pin 8 and Rx is Pin 10.
 ![Raspi with serial](raspi.jpeg)
 
 <pre>
-# If you connect the brake directly to Raspi's GPIO 14 and GPIO 15 do no forget to make the
-# UART accessable via /dev/ttyAMA0 by adding:
+# If you connect the brake directly to Raspi's GPIO 14 and GPIO 15 (that is Pin 8 (Tx) and Pin 10 (Rx))
+# do no forget to make the UART accessable via /dev/ttyAMA0 by adding:
 #     enable_uart=1
+# to your /boot/config.txt. 
+#
+# On Raspi 3 B (or B+) or Raspi Zero W use /dev/ttyS0 (not /dev/ttyUSB0 or /dev/ttyAMA0). Be warned:
+# the Mini-UART on the Raspi W Zero is limited and the error rate increases with a high command rate. 
+# So, if you do not need on-board Bluetooth, switch it off with 
 #     dtoverlay=pi3-disable-bt
-# to your /boot/config.txt. I recommend to first test the serial with a simple loopback test before
+# (/boot/config.txt) to enable the standard UART under /dev/ttyAMA0. 
+# If you need Bluetooth on the Raspi, I recommend to use an additional USB2TTL adapter instead of the
+# Mini-UART.
+#
+# I recommend to first test the serial adapter with a simple loopback test before
 # you connect the brake just to make sure the you talk to the serial via /dev/ttyAMA0.
 # Calling "./ttyT1941.py -d /dev/ttyAMA0" (in loopback) should print something like 
 #   Using /dev/ttyAMA0
 #   bytearray(b'\x02\x00\x00\x00')
 #   bytearray(b'\x02\x00\x00\x00')
-#   ......
 #
 </pre>
 
