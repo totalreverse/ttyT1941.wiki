@@ -154,7 +154,7 @@ T2050 | ***Ironman*** bundle                       | M        |        | Rebrand
 T2060 | ***Ironman*** Smart bundle                 | M        |        | Rebranded T2080FC plus World Championship Kona DVD ? |
 T2080 | ***Genius*** Smart bundle                  | M        | 2015   | ANT+ FE-C and Bluetooth, controlled via App | new portable ANT+ FE-C (fitness equipment control)
 T2080FC| ***Genius*** Smart Full Connect bundle    | M        |        | ANT+ FE-C and Bluetooth, T2022 headunit, T2028 antenna, TTS4 software, 
-Notes |                                            |          |        | | Power and incline Limits for Genius trainers are 2000W and 20% 
+Notes |                                            |          |        | | | |
  | | | | | 
 ***Tacx<br/>&#8470;***| ***Product*** | ***Type*** | ***Year*** | ***Description*** | ***Additional Information***
  TODO | | | | | 
@@ -181,11 +181,30 @@ T2250 | ***i-Flow***                            | E, US | 2012  | |
 Tacx<br/>&#8470;| Cat | Type | Year | Description | Additional Information
  | | | | | 
 T2420  | ***Blacktrack*** steering             | Acc     |      | wireless legacy-ANT+ steering frame | mountable with ...
-Power and incline Limits for Flow trainers are 800W (60 kph) and 6% 
+
+
+# Power limits
+
+Product | Power Watt (km/h) | Incline | Torque | Brake Force | Flywheel | Flywheel inertia (kg * m^2) | Calibration | Simu. of descent 
+--------|-------------------|---------|--------|-------------|------------|----------------|-------------|------
+Basic T1601 | 600 W             | 5%      |        |             | ~2kg ?    |      | Spin Down   | No
+Flow T1901, T1911 | | | | | | | | 
+Fortius & Cosmos T1941, T1946 | | | | | | | | 
+Genius (non smart) T2021 | | | | | | | | 
+Vortex T1961 | | | | | | | | 
+Bushido T1981 | | | | | | | | 
+Flow (smart) | 800 W (40)   | 6%       | 15.3 Nm| 45 N        | mass 1,6 kg| Mass 11.8kg    | Spin down   | No [Source](https://tacx.com/product/flow-smart/#product-detail-specs)
+Bushido      | 1400 W (40)  | 15%     | 44 Nm  | 128 N       | virtual & mass 1,2 kg | mass & virtual up to 60kg (132.3lbs)   | Spin down | No [Source](https://tacx.com/product/bushido-smart/#product-detail-specs)
+Vortex       | 950 W (40 km/h) | 7%   | 16.3 Nm | 48 N       | Mass 1.65 kg | mass 11.8 kg | Spin Down | No [Source](https://tacx.com/de/produkt/i-vortex/#product-detail-specs)
+Satori       | 950 W (40 km/h) | n/a  | 16.3 Nm | 48 N       | mass 1,6 kg | mass inertia 16.9 kg (37.3 lbs) | Spin down | No [Source](https://tacx.com/product/satori-smart/#product-detail-specs)
+Genius Smart T2081 | 2000 W (40 km/h) | 20% | 51 Nm | 150 N | virtual | virtual up to 125kg (275.6lbs) | Yes | Auto [Source](https://tacx.com/product/genius-smart/#product-detail-specs)
+Flux, T2900   | 1500 W (40 km/h) | 10% | 22.1 Nm | 65 N | mass 7 kg | mass 22.8 kg | Spin down | No [Source](https://tacx.com/product/flux-smart/#product-detail-specs)
+Flux 2, T2980 | 2000 W (40 km/h) | 16% | 41 Nm | 120 N | mass 7.6 kg | mass 31.2 kg | Spin down | No [Source](https://tacx.com/product/flux-2-smart/#product-detail-specs) 
+Neo    | 2200 W (40 km/h) | 25% | 85 Nm | 250 N | virtual | virtual up to 125 kg  (275.6lbs) | not required | Yes [Source](https://tacx.com/product/neo-smart/#product-detail-specs) 
+Neo 2  | 2200 W (40 km/h) | 25% | 85 Nm | 250 N | virtual | virtual up to 125 kg  (275.6lbs) | not required | Yes [Source](https://tacx.com/product/neo-2-smart/#product-detail-specs)  
 
 # A closer look at the T1902 and T1942 headunits
 
-The CPU in the "solid" headunits are a ezusb an2131s from Cypress that is fairly flexible (see [AN2131](http://www.cypress.com/file/101046/download)).
 
 ## Firmware loading
 
@@ -218,6 +237,8 @@ It's is a little like a RPC (reverse phase control) device synced with your powe
 NOTE: Literature recommends "phase angle control" for inductive loads, but as far as I understood the brake control, TACX uses RPC. TODO: Have to verify this!
 
 ## Inside the T1902 and T1942 
+
+The CPU in the "solid" headunits are a ezusb an2131s from Cypress that is fairly flexible (see [AN2131](http://www.cypress.com/file/101046/download)).
 
 <pre>
 
