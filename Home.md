@@ -185,23 +185,24 @@ T2420  | ***Blacktrack*** steering             | Acc     |      | wireless legac
 
 # Power limits
 
-Product | Power Watt (km/h) | Incline | Torque | Brake Force | Flywheel | Flywheel inertia (kg * m^2) | Calibration | Simu. of descent 
---------|-------------------|---------|--------|-------------|------------|----------------|-------------|------
-Basic T1601 | 600 W             | 5%      |        |             | ~2kg ?    |      | Spin Down   | No
-Flow T1901, T1911 | | | | | | | | 
-Fortius & Cosmos T1941, T1946 | | | | | | | | 
-Genius (non smart) T2021 | | | | | | | | 
-Vortex T1961 | | | | | | | | 
-Bushido T1981 | | | | | | | | 
-Flow (smart) | 800 W (40)   | 6%       | 15.3 Nm| 45 N        | mass 1,6 kg| Mass 11.8kg    | Spin down   | No [Source](https://tacx.com/product/flow-smart/#product-detail-specs)
-Bushido      | 1400 W (40)  | 15%     | 44 Nm  | 128 N       | virtual & mass 1,2 kg | mass & virtual up to 60kg (132.3lbs)   | Spin down | No [Source](https://tacx.com/product/bushido-smart/#product-detail-specs)
-Vortex       | 950 W (40 km/h) | 7%   | 16.3 Nm | 48 N       | Mass 1.65 kg | mass 11.8 kg | Spin Down | No [Source](https://tacx.com/de/produkt/i-vortex/#product-detail-specs)
-Satori       | 950 W (40 km/h) | n/a  | 16.3 Nm | 48 N       | mass 1,6 kg | mass inertia 16.9 kg (37.3 lbs) | Spin down | No [Source](https://tacx.com/product/satori-smart/#product-detail-specs)
-Genius Smart T2081 | 2000 W (40 km/h) | 20% | 51 Nm | 150 N | virtual | virtual up to 125kg (275.6lbs) | Yes | Auto [Source](https://tacx.com/product/genius-smart/#product-detail-specs)
-Flux, T2900   | 1500 W (40 km/h) | 10% | 22.1 Nm | 65 N | mass 7 kg | mass 22.8 kg | Spin down | No [Source](https://tacx.com/product/flux-smart/#product-detail-specs)
-Flux 2, T2980 | 2000 W (40 km/h) | 16% | 41 Nm | 120 N | mass 7.6 kg | mass 31.2 kg | Spin down | No [Source](https://tacx.com/product/flux-2-smart/#product-detail-specs) 
-Neo    | 2200 W (40 km/h) | 25% | 85 Nm | 250 N | virtual | virtual up to 125 kg  (275.6lbs) | not required | Yes [Source](https://tacx.com/product/neo-smart/#product-detail-specs) 
-Neo 2  | 2200 W (40 km/h) | 25% | 85 Nm | 250 N | virtual | virtual up to 125 kg  (275.6lbs) | not required | Yes [Source](https://tacx.com/product/neo-2-smart/#product-detail-specs)  
+Product  | Power (W) (@ km/h) | Incline (%)| Torque (Nm) |Brake Force (N) | Flywheel   | Flywheel inertia (kg * m^2) | Calibration | Simu. of descent 
+-------------------|--------------|------|---------|------------|------------|-----------------------------|-------------|-----------------
+Basic T1601        | 600 W        | 5%   |         |            | ~2kg ?     |                | Spin Down   | No
+Flow<br/> T1901/T1911  | 800 W        |      |         |            | 1.65       |                |             | 
+Fortius, Cosmos<br/>T1941/T1946|1000 W|     |         |            | virtual    |                | test run    | yes 
+Genius T2021       | 1500 W       | 20%  |         |            | virtual    |                |             | yes 
+Vortex T1961       | 950 W        |      |         |            | 1.65 kg    |                |             | 
+Bushido T1981      | 1400 W       |      |         |            | 1.65 kg    |                |             | 
+Flow (smart) T2240 | 800 W (40)   | 6%   | 15.3 | 45        |  1,6 kg| 11.8 kg | Spin down   | No [Source](https://tacx.com/product/flow-smart/#product-detail-specs)
+Bushido smart T2780| 1400 W (40)  | 15%  | 44    | 128        | virtual & 1,2 kg | mass & virtual (60kg) | Spin down | No [Source](https://tacx.com/product/bushido-smart/#product-detail-specs)
+Vortex smart T2180 | 950 W (40)   | 7%   | 16.3  | 48        | 1.65 kg | 11.8 kg | Spin Down   | No [Source](https://tacx.com/de/produkt/i-vortex/#product-detail-specs)
+Satori smart T2400 | 950 W (40)   | n/a  | 16.3  | 48        | 1,6 kg | 16.9 kg | Spin down | No [Source](https://tacx.com/product/satori-smart/#product-detail-specs)
+Genius Smart T2081 | 2000 W (40)  | 20%  | 51    | 150  | virtual | virtual (125kg)  | Auto | Yes [Source](https://tacx.com/product/genius-smart/#product-detail-specs)
+Flux, T2900        | 1500 W (40)  | 10%  | 22.1  | 65  |  7 kg |  22.8 kg         | Spin down | No [Source](https://tacx.com/product/flux-smart/#product-detail-specs)
+Flux S, T2900S     | 1500 W (40)  | 10%  | 22.1  | 65  |  7 kg |  22.8 kg         | Spin down | No [Source](https://tacx.com/product/flux-smart/#product-detail-specs)
+Flux 2, T2980      | 2000 W (40)  | 16%  | 41    | 120  |  7.6 kg |  31.2 kg        | Spin down | No [Source](https://tacx.com/product/flux-2-smart/#product-detail-specs) 
+Neo                | 2200 W (40)  | 25%  | 85    | 250  | virtual | virtual (125 kg)              | not required | Yes [Source](https://tacx.com/product/neo-smart/#product-detail-specs) 
+Neo 2              | 2200 W (40)  | 25%  | 85    | 250  | virtual | virtual (125 kg)  | not required | Yes [Source](https://tacx.com/product/neo-2-smart/#product-detail-specs)  
 
 # A closer look at the T1902 and T1942 headunits
 
