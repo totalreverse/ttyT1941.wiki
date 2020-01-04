@@ -521,7 +521,7 @@ Outbound
 The version command has no payload data. 
 
 Bytes &#8470; | Description  | Notes
-------|----|--------------|----------
+------|---------------|----------
   Header | |  Size: 4 bytes (= 0x00000002 if coded as uint32 in LE) 
  0 | 0x02 | command number (2 = command to brake)  
  1 | 0x00 | payload message size (0 = no payload)
@@ -553,7 +553,7 @@ Checksum |  |   | Size: 2 bytes
 Outbound  
 
 Bytes &#8470; | Description  | Notes
-------|----|--------------|----------
+------|-----------------|----------
   Header | |  Size: 4 bytes (= 0x00010801 if coded as uint32 in LE) 
  0 | 0x01 | command number (1 = control command)  
  1 | 0x08 | payload message size (0 = no payload)
