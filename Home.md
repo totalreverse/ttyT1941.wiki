@@ -409,7 +409,7 @@ Byte<br/>&#8470;| Description  | Notes
 0 | Status and Cursors | Bit0: 0x01=HeartBeat<br/>Bit1: 0x02=Power-Detect<br/>Bit2+3: power line frequency<br/>* 0x0C: 50Hz<br/>* 0x08: 60Hz<br/>* 0x04: unused<br/>* 0x00: <50Hz<br/>Bit4: 0x10=Enter  Button<br/>Bit5: 0x20=Down Button<br/>Bit6: 0x40=Cancel Button<br/>Bit7: 0x80=Up Button<br/>  
 1 | WheelSpeed High| turns of the wheel in the last second?
 2 | WheelSpeed Low |
-3 | Cadence | RPM (revelation per minute)
+3 | Cadence | RPM revolutions per minute)
 4 | HeartRate | BPM (beats per minute)
 5 | Stopwatch Seconds High |
 6 | Stopwatch Seconds Mid |
@@ -456,28 +456,22 @@ struct frameCommandImagic {
 };
 </pre>
 
-## Newer USB 12/48 Bytes protocol
+## Newer USB 12/48 Bytes T1942 head unit protocol (USB)
 
-All outbound messages are motor brake command messages, that are just handled as described above. 
-After adding a checksum, marshalling and framing, they are directly sent to the serial.
+All outbound messages are raw T1941 motor brake command messages. 
+After adding a checksum, marshalling and framing, the message is directly sent to the serial.  
 
-For inbound messages, the first 24 bytes are from the head unit. The second 24 bytes are unmarshalled answers from the motor brake. Note: Normal answers have 23 bytes plus 2 bytes checksum. So the last byte is the first byte of the checksum. The second checksum byte is discarded inside the head unit. 
+Inbound messages from the head unit consists of two parts. The first part (24 bytes) is information from the head unit. 
+The second part (also 24 bytes) is the (unmarshalled) answer from the T1941 motor brake. 
+If the head unit has not received an answer from the motor brake since the last USB read the head units sends only the first part. 
 
-The CAD-information is copied from the motor brake data block to the head unit data block
+Note 1: Normal motor brake answers have a total of 25 bytes (23 bytes data plus 2 bytes checksum). To fit into 24 bytes, the second checksum byte (MSB) is discarded inside the head unit. 
 
-<pre>
-struct frame {
-    struct framehead unit   unit;   // size 24 (bytes 0..23)
-    union {
-        uint8_t buf[25+15];        // bytes 24..48 + padding is 49..63
-        struct frameBrakeLong  l;  // size 25
-        struct frameBrakeShort s;
-        struct frameBrakeError e;
-    } brake;
-};
-</pre>
+Note 2: The Cadence-information is copied from the motor brake data block to the head unit data block
 
-### head unit Inbound (Bytes 0..23)
+Note 3: All 16 bit or 32 bit values are coded as little endian
+
+### head unit data block (only Inbound, Bytes 0..23)
 
 The first 24 bytes of every inbound message contains data from the head unit. 
 
@@ -506,43 +500,128 @@ struct framehead unit {
 };
 </pre>
 
-### Version Message 
+### T1941 Motor brake commands and answers 
+
+Every frame consists of a
+* four bytes header
+* variable length payload data block 
+* two bytes checksum. 
+
+For information on how to (un)pack data and compute the checksum, see the next chapter about serial communication between head unit and motor brake. **This is all done by the firmware inside the head unit**.
+
+The payload data can be of zero length. 
+
+The biggest frame is the control data answer with 19 bytes payload, resulting in a total of 25 bytes. 
+After marshalling and framing this results in 52 bytes serial data (marshalling doubles the size, plus two bytes for frame start and frame end). 
+
+#### T1941 Motor Brake Version Message 
 
 Outbound
 
-Bytes &#8470; | Description  | Notes
-----------|--------------|----------
-0..3  | Version-Command |  ***02 00 00 00*** (0x00000002 if coded as uint32 in LE)
-
-Inbound 
+The version command has no payload data. 
 
 Bytes &#8470; | Description  | Notes
-----------|--------------|----------
-TODO
+------|----|--------------|----------
+  Header | |  Size: 4 bytes (= 0x00000002 if coded as uint32 in LE) 
+ 0 | 0x02 | command number (2 = command to brake)  
+ 1 | 0x00 | payload message size (0 = no payload)
+ 2 | 0x00 | payload type number (0x00 = no payload ?)  
+ 3 | 0x00 | always 0x00? Maybe high byte of little endian 16 bit?
+ Payload |  |   Size: 0 bytes
+ Checksum |  |   Size: 2 bytes
+ 4..5 | Checksum | Note: Checksum is added by head unit internally
 
-### Control Message 
+Inbound
 
-Outbound 
+Bytes &#8470; T1942 | Bytes &#8470; T1941| Description  | Notes
+-----|-----|--------------|----------
+  Header | | | Size: 4 bytes
+24 | 0 | 0x03 | command number (3 = answer from brake)  
+25 | 1 | 0x0c | payload message size 12 
+26 | 2 | 0x00 | payload type number (0x00 = version data?)  
+27 | 3 | 0x00 | always 0x00? Maybe high byte of little endian 16 bit?
+  Payload  | | | Size: 12 bytes 
+28..31 | 4..7 |  motor brake unit firmware | 0.x.y.z
+32..35 | 8..11 |  motor brake unit serial    |  tt-YY-#####  (tt=41 (T1941), YY=year, ##### brake individual serial)
+36..37 | 12..13 | version #2 | Date of firmware DD.MM or MM.DD?? (together with YY in the serial?)
+38..39 | 14..15 | unused | ??
+Checksum |  |   | Size: 2 bytes
+40..41 | 16..17 | checksum |  
+
+#### T1941 Motor Brake Control Message 
+
+Outbound  
 
 Bytes &#8470; | Description  | Notes
-----------|--------------|----------
-0...3 | Control-Command | 01 08 01 00 (LE coded 0x00010801 as uint32)
-4, 5<br/>(LE) | Power, Incline, Speed  | depends on 'mode' value<br/>Fortius: Power 50-1000w, Incline -5..20%
-6    | Pedal echo | Host software should echo the pedal bit. This is some kind of 'is alive' signaling. 
+------|----|--------------|----------
+  Header | |  Size: 4 bytes (= 0x00010801 if coded as uint32 in LE) 
+ 0 | 0x01 | command number (1 = control command)  
+ 1 | 0x08 | payload message size (0 = no payload)
+ 2 | 0x01 | payload type (0x01 = control data?)  
+ 3 | 0x00 | never seen anything else than 0x00 - maybe high byte of little endian 16 bit?
+ Payload |  |   Size: 8 bytes
+4..5<br/>(LE) | (target) load | depends on 'mode' value<br/> FORCE mode: target force, <br>CALIBRATE mode: target speed
+6    | Pedal echo | Host software should echo the pedal bit. This is some kind of 'is alive' signaling. <br>Note: At least for my brake, it is not possible to emulate pedaling. Without a real pedal signal from a sensor, the brake stops after a few seconds. 
 7    | 0x00 | always zero ?
-8    | Mode | IDLE/NONE=0, ERGO/SLOPE=2, CALIBRATE/SPEED=3 
-9    | Weight | for ERGO: weight=0x0a; for SLOPE: weight=rider+bike weight in kg, IDLE/NONE: set weight=0x52
-10, 11<br/>(LE)| Calibrate| in mode "0" and "2": val = (calibrate + 8) * 130 with calibrate [-8..8] - set to "0" while calibrating (mode 3)
+8    | Mode | IDLE/NONE=0, FORCE=2, CALIBRATE/SPEED=3 
+9    | virtual fly wheel | only used in FORCE mode.<br> 0x0a for 'almost no fly wheel' or<br> weight of rider+bike in kg for 'realistic' simulation of riders mass. <br>**Note: this simulates kinetic mass and NO gravitational mass** 
+10..11<br/>(LE)| Calibrate| only used in FORCE mode <br>A positive value REDUCES the (target) load internally.<br> TargetLoadReal = TargetLoad - CalibrationLoad
+Checksum |  |   Size: 2 bytes
+12..13 | Checksum | Note: Checksum is added by head unit internally
 
-<pre>
- |    Header   |  Payload Message ....
- |  0  1  2  3 |     4        5     |     6      |  7 |   8  |    9   |   10      11
- | 01 08 01 00 |  LOAD_LSB LOAD_MSB | PEDAL_ECHO | 00 | MODE | WEIGHT | CAL_LSB CAL_MSB
-</pre>
-Inbound Control Message  
+Inbound Control Message 
 
-Bytes &#8470; | Description  | Notes
-----------|--------------|----------
+Bytes &#8470; T1942 | Bytes &#8470; T1941| Description  | Notes
+------|----|--------------|----------
+  Header | | | Size: 4 bytes
+24 | 0 | 0x03 | command number (answer command)  
+25 | 1 | 0x13 | payload data size 19 
+26 | 2 | 0x02 | payload type number (0x02 = control answer)  
+27 | 3 | 0x00 | never seen anything else than 0x00 - maybe high byte of little endian 16 bit?
+  Payload  | | | Size: 19 bytes 
+28..31 | 4..7 | total distance | total distance 
+32..33 | 8..9 | raw speed | wheel speed in internal units = kph * ~290
+34..35 | 10..11 | acceleration | some kind of value indicating acceleration. <br> needs further investigations
+36..37 | 12..13 | average real load | 
+38..39 | 14..15 | current real load | 
+40..41 | 16..17 | target load | bounced load value from control command
+42 | 18 | events | Bit 1: 0x01 pedal-sensor event<br> Bit 3: 0x04 brake-stops event
+ 43 | 19 | unknown byte 43 | ?
+ 44 | 20 | cadence | in RPM 
+ 45 | 21 | unknown byte 45 | ? (value > 0x00 when accelerating )
+ 46 | 22 | mode (echo) | motor brake echos the mode-byte from 
+ Checksum |  |   | Size: 2 bytes
+47..48 | 23..24 | checksum | Note: only LSB is sent via USB. HSB is discarded inside head unit
+
+In 'force mode' (mode=2): 
+* 'Load' is some kind of force. 
+* A force of 1 N ~= 137 'load units' 
+* Load_motor = Load_target - Load_calibration + Load_flywheel 
+* Load_flywheel is a function of acceleration and weight
+* A negative value accelerates the wheel without pedalling. 
+
+In 'calibration mode' (mode = 3):
+* 'Load' is the target speed. load_speed = 'kph *  289.75'
+* TTS4 calibrates with value '0x16a3' and says that this is 20 kph.<br> 0x16a3 / 20 (kph) = 289.75.
+
+Physics:
+
+* Power = Work / time 
+* Work = Force * distance
+* Power = Force * velocity
+
+Unfortunately one can not just calibrate the trainer and the compute the power, because 
+- there is a huge drift, if the system warms up (tyre, electronics) 
+- fitting real values show, that there is an power offset.<br> Power = Offset + Force * velocity
+
+
+#### T1941 Motor Brake Error Message
+
+If the motor brake receives an invalid frame, the brake answers with some kind of error message. 
+
+**WIP TODO**
+
+Outbound
 
 <pre>
 struct frameHeader {
@@ -552,60 +631,19 @@ struct frameHeader {
     uint8_t zero;       // never seen anything else than 0x00 - maybe high byte of little endian 16 bit?
 };
 
-struct frameBrakeLong {
-    struct frameHeader header;      // 24..27
-
-    uint32_t    distance;           // 28..31  total distance
-    uint16_t    speed;              // 32..33  wheel speed in kmh ~= speed / 290
-
-    uint16_t    unknown34_35;       // 34..35  increases if you accelerate, bit 0..2 always zero
-    uint16_t    unknown36_37;       // 36..37  Avg. power? Changes similar to 38..39 on T1904
-    uint16_t    currentPower;       // 38..39
-
-    // Off:       set to zero
-    //
-    // Ergo:      load = f_power(power)     
-    //            power = [0..1000]
-    //            with f_power ~= targetpower(Watt) * 13
-    // 
-    // Slope:     load = f_resistance(slope,Ds) 
-    //            slope = [-5..20], Ds = -0.4 or Ds = 0 ??
-    //            with f_resistance ~= (slope(%) + Ds) * (10*5*13)
-    // 
-    // Calibrate: load = f_speed(speed)     
-    //            speed = [0..20++] (be careful!!) 
-    //            with f_speed ~= speed(kph) * 290
-
-    uint16_t    targetLoad;         // 40..41 - bounced value of selectedLoad?
-    uint8_t     events;             // 42  - 0x01 pedal-sensor event, 0x04 brake-stops event
-    uint8_t     unknown43;          // 43
-    uint8_t     cadence;            // 44 in RPM
-    uint8_t     unknown45;          // 45 (value > 0x00 when accelerating )
-    uint8_t     modeEcho;           // 46 motor brake echos the mode-byte from command-frame
-    uint8_t     checksumLSB;        // 47 fragmented checksum
-    // Standard 48 byte frame ends here - we added checksumMSB
-    uint8_t     checksumMSB;        // 48 fragmented checksum
-    // padding to 64 byte frame
-    uint8_t     pad[15];
-};
-
-struct frameBrakeShort {
-    struct frameHeader header;
-    uint32_t    firmwareVersion;     // 0.x.y.c
-    uint32_t    serialNumber;        // tt-YY-#####  (tt=41 (T1941), YY=year, ##### brake individual serial)
-    uint16_t    version2;            // Date of firmware DD.MM or MM.DD?? (together with YY in the serial?)
-    uint16_t    unused;              // ??
-    uint8_t     checksumLSB;
-    uint8_t     checksumMSB;
-};
-
 struct frameBrakeError {
     struct frameHeader header;
     uint16_t    errorcode;  // always 0xffce ?
     uint8_t     checksumLSB;
     uint8_t     checksumMSB;
 };
+</pre>
 
+## Internal head unit EEPROM  
+
+Inside the head unit, there is a small EEPROM containing some individual data need by the EZ-USB device to setup the USB descriptor together with some additional data. See EZ-USB documentation for more. 
+
+<pre>
 // internal EZ USB eeprom
 struct eeprom {
     uint8_t  loadType;   // 0xB0 -> reduced USB descriptor, 0xB2 => load firmware from eeprom
@@ -638,16 +676,20 @@ Idling, bytes #36,37 and bytes #38,39 are 0x040f.
 
 <br/>
 
-# Serial Communication between head unit and Fortius brakes
+# Serial Communication between head unit and T1941 Fortius brakes
 
 The communication between the head unit and the Fortius motor brake is a serial 3.3V 'TTL' signal (not RS232) with 19200 baud and 8N1 coding. 
 Note: the used timer on the EZ-USB can only generate a 18750 baud signal.
 
 ## Data frame
 
+**WIP**
+
+This chapter explains the (un)marshalling and the checksum computation together with some additional information. The description of commands and answers is a little **outdated** and is better described above.
+
 <pre>
 
-# The command- and answer-frames all look like: "4-bytes-header" | Message-Data | "2-bytes-checksum"
+# The command- and answer-frames all look like: "4-bytes-header" | Message-Payload-Data | "2-bytes-checksum"
 # the length of the msg is coded in the second byte of the header (header[1])
 # Before sending to the serial line, the whole frame is converted into 'readable' Hex-Values (ascii 0-9,A-F).
 #
@@ -664,21 +706,30 @@ Note: the used timer on the EZ-USB can only generate a 18750 baud signal.
 #        =>  41 (brake type=1941) 05 (year) 02330 (MY motor brake serial)
 # part4: unknown additional version
 #
-# Note: If you send 0x02,0x00,0x00,0x00 as first command or while switching on the brake,
-#       the brake initialize not all parts in the buffer and sends the following answers
-#   while switching on 1-2 times (raw):
+# Note: If you send 0x02,0x00,0x00,0x00 as first command or 
+# while switching on the brake, the brake initialize not
+# all parts in the buffer and sends the following answers
+# While switching on 1-2 times (raw):
+#
 #    01 46 46 30 32 30 30 30 30 43 44 46 46 39 44 38 31 17
 #       => ff 02 00 00 cd ff [checksum: 9d 81] (decoded)
-#   and then (raw):
+#
+# and then (raw):
 #
 #     [01] 30 33 30 43 30 30 30 30 36 35 30 39 30 30 30 30
 #          41 42 43 34 37 37 31 38 30 38 30 43 00 00 00 00
 #     [Checksum: 44 46 36 42] [17]             ^^^^^^^^^^^
 #                                              |||||||||||
-#   Înstead of 30 30 30 30 the brake sends probably uninitialized "00 00 00 00"
-#   The checksum is calculated based on "00 00 00 00"
-# After sending a 'normal' command with a 'longer' answer this part of the answer contains
-# 'valid' ascii-hex values (probably the unchanged values of the previous 'longer' command)
+#
+# Instead of converted zeros "30 30 30 30" the brake sends 
+# real zeros "00 00 00 00"
+# A (valid) checksum is calculated based on "00 00 00 00".
+#
+# After sending a 'normal' command with a 'longer' answer 
+# this part of the answer contains 'valid' ascii-hex values
+# (probably the unchanged values of the previous 'longer' 
+# command)
+
 #
 #
 # standard motor brake command:
@@ -686,105 +737,54 @@ Note: the used timer on the EZ-USB can only generate a 18750 baud signal.
 # 01 08 01 00 LOAD_LSB LOAD_MSB 00 00 CAD_BOUNCE(0x01) WEIGHT CALIBRATE_LSB CALIBRATE_MSB
 #    => with LOAD ie 0x0680 and CALIBRATE = 0x0410
 #    => long answer from brake
-#     T1941[23+1]: 03 13 02 00 00 00 00 00 00 00 f0 61 00 00 00 00 80 06 00 00 00 00 02 [cc cc]
+#     T1941[24+23+1]: 03 13 02 00 00 00 00 00 00 00 f0 61 00 00 00 00 80 06 00 00 00 00 02 [e5] // one byte checksum fragment
+#     T1904[24+40]:   03 13 02 00 00 00 00 00 00 00 00 00 0f 04 0f 04 43 a8 00 00 00 00 02 55 64 [00...] // checksum always 0x55 0x64
+#     T1932[24+40]:   TODO
 #
 # illegal message (a possible test message to detect motor brake):
 # 01
 #    => the middle part and the checksum can vary
 #     T1941[6+2] : ff 02 14 00 ce ff [48 4d]    -> little endian is 02FF, 0014, FFCE [cksm]
+#     T1904[24+49]  : normal answer
+#     T1932[24+40]:   TODO
 #
-# Command Modes
-#  Off-Mode
-#     mode="0"  LOAD=0, weight = 0x52, calibrate does not matter
-#
-#  Ergo-Mode: you give target power, brake controls resistance
-#     mode="2"  LOAD ~= targetPower (in watts) * 13, weight = 0x0a, calibrate as necessary (0x410 = 8*130 is default)
-#
-#  Slope-Mode: you give the "slope", brake simulates a force (power = force * distance)
-#     mode="2"  LOAD ~= (slope (in %) - 0.4) * 650, weight = total weight of rider and bike, calibrate as necessary (0x410 = 8*130 is default)
-#
-#  "3" Calibrate Mode: you give a speed, the brake turns the wheel and measures the power -> calibration depends on the necessary power to turn the wheel
-#     LOAD = speed(in kmh) * 290, weight = 0x52, calibrate=0
-
-
-; The commands and answers all look like "4-bytes-cmd-header" | Msg-Data | "2-bytes-checksum".
-; The length of the msg is coded in the second byte of the header (header[1])
 ; initial motor brake command:
 ; 02 00 00 00
-;    => short answer from T1941 brake (and what T1904 says instead)
-;     T1941[24+16+2]: 03 0c 00 00 65 09 00 00 ba c4 77 18 08 0c 00 00 [c4 70]
-;     T1904[24+40]:   03 0c 00 00 02 19 00 00 00 00 00 00 00 00 00 00 35 69 00 00 00 00 02 55 64 [00...]
-;
-; Note: If you send 0x02,0x00,0x00,0x00 commands too early (while switching on the brake), the brake 
-; initialization is uncompleted and the brake sends the following answer:
-; 1-2 times:
-;  01 46 46 30 32 30 30 30 30 43 44 46 46 39 44 38 31 17
-;     => ff 02 00 00 cd ff
-; and then:
-;  01 30 33 30 43 30 30 30 30 36 35 30 39 30 30 30 30 42 41
-;  43 34 37 37 31 38 30 38 30 43 00 00 00 00 44 46 36 42 17
-;                                ^^^^^^^^^^^
-; Instead of converted zeros "30 30 30 30" the brake sends real zeros "00 00 00 00"
-; A (valid) checksum is calculated based on "00 00 00 00"
-;
-;
-; LOAD depends on the operating mode
-;   0. Off-Mode:       set to zero
-;   1. Ergo-Mode:      load = f_power(power)      with f ~= targetpower(Watt) * 13      with power = [0..1000]
-;   2. Slope-Mode:     load = f_resistance(slope) with f ~= (slope(%) + Ds) * (10*5*13) with slope = [-5..20] and Ds = -0.4
-;   3. Calibrate-Mode: load = f_speed(speed)      with f ~= speed(kph) * 290            with speed = [0..20++] (be careful)
-;      => Calibration wheel-turning starts after you pushed it over 5 kph by hand or by pedaling (be careful)
-;
-; CALIBRATE adds/reduce the resistance to compensate the friction of the system in Ergo/Slope Mode
-;     Ergo & Slope Mode & Off-Mode:
-;       calibrate = f_calibrate( factor ):  f_calibrate = (factor + 8) * 130              with factor = [-8..8]
-;                      default is factor=0   ===>>   default CALIBRATE = 0x0410
-;          in "Off-Mode" the value probably does not matter
-;     Calibrate-Mode:
-;          set to zero (but probably value does not matter?)
+; Answer
+;   T1942/T1941[24+16+2]: 03 0c 00 00 65 09 00 00 
+;                           ba c4 77 18 08 0c 00 00 [c4 70]
+;   T1904[24+40]:           03 0c 00 00 02 19 00 00 
+;                           00 00 00 00 00 00 00 00 35 69 
+;                           00 00 00 00 02 55 64 [00...]
 ;
 ; ================================================================
 ;
-; Default calibration is 0x0410 = 1040 = 80*13 (or 8*130)
+; CALIBRATE adds/reduce the resistance to compensate the 
+; friction of the system in Force-Mode
 ;
-; The Tacx TTS4 software does the calibration at 20 kph (selectedLoad = 0x16a3).
-; If the 'gauge' of the calibration screen is perfect in the "green" middle of the calibration bar, then TTS4 sets the
+; TTS4 default calibration is 0x0410 = 1040 = 80*13 (or 8*130)
+;
+; The Tacx TTS4 software does the calibration at 20 kph
+; (selectedLoad = 0x16a3).
+; If the 'gauge' of the calibration screen is perfect in the
+; "green" middle of the calibration bar, then TTS4 sets the
 ; calibration value to 0x0492 (= 90*13) 
 ;
-; How to find the calibration value without starting the TTS4 software:
-; The calibration value is exactly the negated value you can read as "currentLoad" (Byte# 38 and 39 in a 48 bytes data frame)
-; when running the calibration at 20 kph.
-; For example: You start the calibration for 20 kph and the avg. load is about 0xfb70 then
-; => 0x10000-0xFB70 = 0x490 
-; => rounded to multiples of 13 this is 0x492
+; How to find the calibration value without starting the TTS4
+; software:
+; The calibration value is exactly the negated value you can
+; read as "currentLoad" (Byte# 38 and 39 in a 48 bytes data 
+; frame) when running the calibration at 20 kph.
+; For example: You start the calibration for 20 kph and the
+; average load is about 0xfb70 then
+;  => 0x10000-0xFB70 = 0x490 
+;  => rounded to multiples of 13 this is 0x492
 ;
 ; ================================================================
 ;
-;    PEDALSENSOR_ECHO:
-;        necessary? -> set Bit 0 (=0x1) to echo the pedal-sensor event from bit 0 of byte 42 of brake answer frame
-;
-;    WEIGHT:
-;        Off-Mode:       set to default 0x52 (probably value does not matter)
-;        Ergo-Mode:      set weight to 0x0a to enable ergo mode
-;        Slope-Mode:     set total weight of rider+bike to control simulated resistance
-;        Calibrate-Mode: set to default 0x52 (probably value does not matter)
-;
-;    MODE:
-;        Off-Mode:           set to "0"
-;        Ergo- & Slope-Mode: set to "2" (to distinguish between ergo & slope: set the weight: see above)
-;        Calibrate-Mode:     set to "3"
-;
-;    => long answer from brake (and what T1904 says instead)
-;     T1941[24+23+1]: 03 13 02 00 00 00 00 00 00 00 f0 61 00 00 00 00 80 06 00 00 00 00 02 [e5] // one byte checksum fragment
-;     T1904[24+40]:   03 13 02 00 00 00 00 00 00 00 00 00 0f 04 0f 04 43 a8 00 00 00 00 02 55 64 [00...]
-;     T1932[24+40]:   TODO
-;
-; illegal message (a possible testmessage to detect motor brake):
-; 01
-;    => the middle part and the checksum can vary
-;     T1941[24+6+2] : ff 02 14 00 ce ff [48 4d]    -> little endian is 02FF, 0014, FFCE [cksm]
-;     T1904[24+49]  : normal answer
-;     T1932[24+40]:   TODO
+; PEDALSENSOR_ECHO:
+;     necessary? -> set Bit 0 (=0x1) to echo the pedal-sensor
+;     event from bit 0 of byte 42 of brake answer frame
 ;
 </pre>
 
@@ -824,7 +824,7 @@ def bin2hex(b):
         raise NameError("only 4bit nibbles allowed")
 </pre>
 
-There is a 16 bit checksum at the end. (hexcoded the checksum needs 4 bytes on the wire).
+There is a 16 bit checksum at the end. (after 'hexcoding' the checksum needs 4 bytes on the wire).
 The checksum includes the 0x01 start frame byte, but not the end frame byte.
 
 Python code is:
